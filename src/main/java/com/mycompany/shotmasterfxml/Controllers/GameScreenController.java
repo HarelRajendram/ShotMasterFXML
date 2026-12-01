@@ -200,7 +200,7 @@ public class GameScreenController {
 
                 double ballWidth = ballSphere.getFitWidth();
                 double ballHeight = ballSphere.getFitHeight();
-                if (screenX >= levelWidth + 50 || screenX <= 0 || screenY <= -500 || screenY >= levelHeight + 80) {
+                if (screenX >= levelWidth + 60 || screenX <= 0 || screenY <= -500 || screenY >= levelHeight + 90) {
                     animationTimer.stop();
                 }
             }
