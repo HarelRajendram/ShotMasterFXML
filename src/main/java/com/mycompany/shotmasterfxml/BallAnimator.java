@@ -36,11 +36,14 @@ public class BallAnimator {
         return shadow;
     }
 
-    public void setWindAcceleration(double ax) { this.windAccelX = ax; }
+    public void setWindAcceleration(double ax) { 
+        this.windAccelX = ax; }
 
-    public void setStopCondition(BooleanSupplier condition) { this.stopCondition = condition; }
+    public void setStopCondition(BooleanSupplier condition) { 
+        this.stopCondition = condition; }
 
-    public void setOnFinished(Runnable callback) { this.onFinished = callback; }
+    public void setOnFinished(Runnable callback) { 
+        this.onFinished = callback; }
 
     public void start(double velocity, double angleDegrees) {
         stop();
