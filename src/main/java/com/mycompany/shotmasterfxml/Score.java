@@ -5,6 +5,8 @@
 package com.mycompany.shotmasterfxml;
 
 import com.mycompany.shotmasterfxml.Controllers.GameScreenController;
+import javafx.geometry.BoundingBox;
+import javafx.geometry.Bounds;
 import javafx.scene.image.ImageView;
 
 /**
@@ -27,14 +29,23 @@ public class Score {
         ImageView goal = controller.getBallSphere1();
         
         if (ball != null && goal != null) {
-            if (ball.getBoundsInParent().intersects(goal.getBoundsInParent())) {
+            Bounds bounds = goal.getBoundsInParent();
+            Bounds hitBox = new BoundingBox(
+                bounds.getMinX() + bounds.getWidth() * 0.25,
+                bounds.getMinY() + bounds.getHeight() * 0.20,
+                bounds.getWidth() * 0.50,
+                bounds.getHeight() * 0.60);
+            
+            double x = ball.getLayoutX() + ball.getLayoutBounds().getWidth() / 2;
+            double y = ball.getLayoutY() + ball.getLayoutBounds().getHeight() / 2;
+                
+            
+            if (hitBox.contains(x, y)) {
                 if (!hasScored) {
                     goalCount++;
                     hasScored = true;
-                    
                     controller.getVictoryLabel().setText("YOU WIN!!!!!");
                     controller.getVictoryLabel().setVisible(true);
-                    
                     controller.updateGoalLabel(goalCount);
                 }
                 return true;
