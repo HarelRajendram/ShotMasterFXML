@@ -9,7 +9,7 @@
 <AnchorPane maxHeight="400.0" maxWidth="981.0" minHeight="400.0" minWidth="600.0" prefHeight="400.0" prefWidth="981.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       
-      <Label layoutX="486.0" layoutY="33.0" prefHeight="50.0" prefWidth="124.0" text="GOAL" textFill="WHITE">
+      <Label layoutX="726.0" layoutY="33.0" prefHeight="50.0" prefWidth="124.0" text="GOAL" textFill="WHITE">
          <font>
             <Font name="Noteworthy Bold" size="29.0" />
          </font>
@@ -19,7 +19,7 @@
             <Image url="@soccccer_ball-removebg-preview.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="soccerNet" fitHeight="147.0" fitWidth="179.0" layoutX="528.0" layoutY="81.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="soccerNet" fitHeight="147.0" fitWidth="179.0" layoutX="675.0" layoutY="83.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@images-removebg-preview.png" />
          </image>

@@ -12,7 +12,7 @@ public final class MusicManager {
 
     private static MediaPlayer player;
     private static String currentTrack;
-    private static double volume = 0.35;
+    private static double volume = 0.17;
 
     private MusicManager() {}
 

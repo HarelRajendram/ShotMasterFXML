@@ -131,10 +131,15 @@ public class GameScreenController {
                 pane.getChildren().add(aimLine);
                 updateAimLine();
             }
-            
-            MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");            
-            
+            boolean isLevel12 = fxmlPath != null && fxmlPath.toLowerCase().contains("level12");
            
+            if(isLevel12) {
+            MusicManager.play("/com/mycompany/shotmasterfxml/FinalBoss.mp3");
+            } else {
+            MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
+            }
+            
+            
         } catch (IOException e) {
             System.err.println("Error loading sub-FXML file: " + fxmlPath);
             e.printStackTrace();

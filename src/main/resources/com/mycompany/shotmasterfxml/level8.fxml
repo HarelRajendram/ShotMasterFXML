@@ -6,20 +6,20 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="400.0" maxWidth="600.0" minHeight="400.0" minWidth="600.0" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="671.0" maxWidth="879.0" minHeight="400.0" minWidth="600.0" prefHeight="671.0" prefWidth="879.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       
-      <Label layoutX="564.0" layoutY="100.0" prefHeight="50.0" prefWidth="124.0" text="GOAL" textFill="WHITE">
+      <Label layoutX="613.0" layoutY="200.0" prefHeight="50.0" prefWidth="124.0" text="GOAL" textFill="WHITE">
          <font>
             <Font name="Noteworthy Bold" size="29.0" />
          </font>
       </Label>
-      <ImageView fx:id="ballSphere" fitHeight="38.0" fitWidth="15.0" layoutX="63.0" layoutY="100.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="ballSphere" fitHeight="59.0" fitWidth="15.0" layoutX="7.0" layoutY="650.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@soccccer_ball-removebg-preview.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="soccerNet" fitHeight="230.0" fitWidth="320.0" layoutX="469.0" layoutY="162.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="soccerNet" fitHeight="175.0" fitWidth="197.0" layoutX="561.0" layoutY="-12.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@images-removebg-preview.png" />
          </image>
