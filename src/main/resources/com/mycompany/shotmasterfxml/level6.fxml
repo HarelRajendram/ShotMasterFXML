@@ -9,7 +9,7 @@
 <AnchorPane maxHeight="400.0" maxWidth="600.0" minHeight="400.0" minWidth="600.0" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       
-      <Label layoutX="632.0" layoutY="168.0" prefHeight="50.0" prefWidth="124.0" text="GOAL">
+      <Label layoutX="632.0" layoutY="168.0" prefHeight="50.0" prefWidth="124.0" text="GOAL" textFill="WHITE">
          <font>
             <Font name="Noteworthy Bold" size="29.0" />
          </font>

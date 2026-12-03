@@ -75,7 +75,7 @@ public class BallAnimator {
                 ball.setLayoutX(screenX);
                 ball.setLayoutY(screenY);
 
-                boolean outOfBounds = screenX >= levelWidth + 50 || screenX <= 0
+                boolean outOfBounds = screenX >= levelWidth + 50 || screenX <= -50
                         || screenY <= -500 || screenY >= levelHeight + 80;
 
                 if (stopCondition.getAsBoolean() || outOfBounds) {

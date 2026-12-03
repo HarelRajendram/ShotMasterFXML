@@ -8,18 +8,18 @@
 
 <AnchorPane maxHeight="400.0" maxWidth="600.0" minHeight="400.0" minWidth="600.0" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      
-      <Label layoutX="404.0" layoutY="59.0" prefHeight="50.0" prefWidth="124.0" text="GOAL">
+
+      <Label layoutX="404.0" layoutY="59.0" prefHeight="50.0" prefWidth="124.0" text="GOAL" textFill="WHITE">
          <font>
             <Font name="Noteworthy Bold" size="29.0" />
          </font>
       </Label>
-      <ImageView fx:id="ballSphere" fitHeight="213.0" fitWidth="214.0" layoutX="-213.0" layoutY="32.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="ballSphere" fitHeight="50.0" fitWidth="50.0" layoutX="-3.0" layoutY="7.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@soccccer_ball-removebg-preview.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="soccerNet" fitHeight="227.0" fitWidth="271.0" layoutX="308.0" layoutY="109.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="soccerNet" fitHeight="78.0" fitWidth="92.0" layoutX="487.0" layoutY="258.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@images-removebg-preview.png" />
          </image>
