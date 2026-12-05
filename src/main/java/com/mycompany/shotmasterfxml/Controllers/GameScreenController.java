@@ -20,6 +20,7 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
+import javafx.scene.shape.Rectangle;
 
 
 public class GameScreenController {
@@ -63,6 +64,9 @@ public class GameScreenController {
     private ImageView ballSphere;
     @FXML
     private ImageView soccerNet;
+    @FXML
+    private Rectangle rectObstacle;
+
     
     private double angle = 0;
     private double velocity = 0;

@@ -1,7 +1,10 @@
 package com.mycompany.shotmasterfxml;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.BooleanSupplier;
 import javafx.animation.AnimationTimer;
+import javafx.scene.Node;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.effect.MotionBlur;
 import javafx.scene.image.ImageView;
@@ -19,6 +22,9 @@ public class BallAnimator {
     private BooleanSupplier stopCondition = () -> false;
     private Runnable onFinished = () -> {};
     private AnimationTimer timer;
+    
+    private final List<Node> obstacles = new ArrayList();
+    private Runnable obstaclesHit = () -> {};
 
     public BallAnimator(ImageView ball, double startX, double startY,
                         double levelWidth, double levelHeight) {
@@ -75,11 +81,26 @@ public class BallAnimator {
                 ball.setLayoutX(screenX);
                 ball.setLayoutY(screenY);
 
-                boolean outOfBounds = screenX >= levelWidth + 60 || screenX <= -50
-                        || screenY <= -500 || screenY >= levelHeight + 80;
+                boolean outOfBounds = screenX >= levelWidth || screenX <= -50
+                        || screenY <= -500 || screenY >= levelHeight + 70;
 
                 if (stopCondition.getAsBoolean() || outOfBounds) {
                     finish();
+                }
+                boolean obstacleTouched = false;
+                
+                for (Node obs : obstacles) {
+                    if(ball.getBoundsInParent().intersects(obs.getBoundsInParent())) {
+                        obstacleTouched = true;
+                        break;
+                    }
+                }
+                if(obstacleTouched) {
+                    stop();
+                    ball.setEffect(createShadow());
+                    ball.setLayoutX(startX);
+                    ball.setLayoutY(startY);
+                    
                 }
             }
         };
@@ -106,5 +127,13 @@ public class BallAnimator {
         stop();
         ball.setEffect(createShadow());
         onFinished.run();
+    }
+    public void addObstacle(Node obstacle) {
+        if (obstacles != null && !obstacles.contains(obstacle)) {
+        obstacles.add(obstacle);
+        }
+    }
+    public void setObstacle(Runnable callback) {
+        this.obstaclesHit = callback;
     }
 }
