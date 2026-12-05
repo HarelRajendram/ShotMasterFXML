@@ -96,10 +96,9 @@ public class BallAnimator {
                     }
                 }
                 if(obstacleTouched) {
-                    stop();
-                    ball.setEffect(createShadow());
-                    ball.setLayoutX(startX);
-                    ball.setLayoutY(startY);
+                   stop();
+                   ball.setEffect(createShadow());
+                   obstaclesHit.run();
                     
                 }
             }

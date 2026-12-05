@@ -142,7 +142,18 @@ public class GameScreenController {
             } else {
             MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
             }
-            
+             Rectangle obsRect = (Rectangle) subView.lookup("#rectObstacle");
+             if(obsRect != null) {
+                 animator.addObstacle(obsRect);
+             }
+             animator.setObstacle(() -> {
+             animator.reset();
+             startButton.setDisable(false);
+             if(aimLine != null) {
+                    aimLine.setVisible(true);
+                    updateAimLine();
+                }
+             });
             
         } catch (IOException e) {
             System.err.println("Error loading sub-FXML file: " + fxmlPath);
