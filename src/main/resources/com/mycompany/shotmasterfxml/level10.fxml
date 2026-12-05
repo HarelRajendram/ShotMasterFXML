@@ -4,7 +4,6 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
 <AnchorPane maxHeight="510.0" maxWidth="1386.0" minHeight="400.0" minWidth="600.0" prefHeight="510.0" prefWidth="1386.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
@@ -25,6 +24,10 @@
             <Image url="@images-removebg-preview.png" />
          </image>
       </ImageView>
-      <Rectangle fx:id="rectObstacle" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="184.0" layoutX="548.0" layoutY="205.0" stroke="BLACK" strokeType="INSIDE" width="159.0" />
+      <ImageView fx:id="pngObstacle" fitHeight="143.0" fitWidth="232.0" layoutX="540.0" layoutY="218.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@wall.jpeg" />
+         </image>
+      </ImageView>
    </children>
 </AnchorPane>

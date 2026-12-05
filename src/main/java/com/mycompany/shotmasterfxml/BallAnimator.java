@@ -87,10 +87,19 @@ public class BallAnimator {
                 if (stopCondition.getAsBoolean() || outOfBounds) {
                     finish();
                 }
+                // decreases the outer bounds of the soccer ball for a more precise accuracy of bounds
                 boolean obstacleTouched = false;
                 
+                javafx.geometry.Bounds ballBounds = ball.getBoundsInParent();
+                javafx.geometry.Bounds smallerBounds = new javafx.geometry.BoundingBox(
+                        ballBounds.getMinX() + 8,
+                        ballBounds.getMinY() + 8,
+                        ballBounds.getWidth() -16,
+                        ballBounds.getHeight() - 16
+                );
+                
                 for (Node obs : obstacles) {
-                    if(ball.getBoundsInParent().intersects(obs.getBoundsInParent())) {
+                    if(smallerBounds.intersects(obs.getBoundsInParent())) {
                         obstacleTouched = true;
                         break;
                     }

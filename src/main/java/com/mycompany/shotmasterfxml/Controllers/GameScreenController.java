@@ -142,6 +142,13 @@ public class GameScreenController {
             } else {
             MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
             }
+            //Obstacles can be in the shape of rectangles or imported pngs to give more variety to the obstacle design
+            
+            ImageView image = (ImageView) subView.lookup("#pngObstacle");
+            if(image != null) {
+                animator.addObstacle(image);
+            }
+            
              Rectangle obsRect = (Rectangle) subView.lookup("#rectObstacle");
              if(obsRect != null) {
                  animator.addObstacle(obsRect);
