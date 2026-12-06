@@ -6,9 +6,12 @@ import com.mycompany.shotmasterfxml.MusicManager;
 import com.mycompany.shotmasterfxml.Physics;
 import com.mycompany.shotmasterfxml.Score;
 import java.io.IOException;
+import javafx.animation.Animation;
+import javafx.animation.TranslateTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -21,6 +24,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
+import javafx.util.Duration;
 
 
 public class GameScreenController {
@@ -139,6 +143,10 @@ public class GameScreenController {
            
             if(isLevel12) {
             MusicManager.play("/com/mycompany/shotmasterfxml/FinalBoss.mp3");
+            
+             Node movingObject = subView.lookup("#rectObstacle");
+             
+             movingObstacle(movingObject,-140,2.6);
             } else {
             MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
             }
@@ -258,5 +266,15 @@ public class GameScreenController {
     aimLine.setEndX(centerX + length * Math.cos(radians));
     aimLine.setEndY(HeightY + length * Math.sin(radians));
     
+    }
+    public void movingObstacle(Node obs,double distance, double durationTime) {
+        if(obs != null) {
+            TranslateTransition tt = new TranslateTransition(Duration.seconds(durationTime),obs);
+            tt.setFromY(0);
+            tt.setByY(distance);
+            tt.setAutoReverse(true);
+            tt.setCycleCount(Animation.INDEFINITE);
+            tt.play();
+        }
     }
 }
