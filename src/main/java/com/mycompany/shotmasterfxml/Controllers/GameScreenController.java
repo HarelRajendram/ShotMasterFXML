@@ -140,14 +140,18 @@ public class GameScreenController {
                 updateAimLine();
             }
             boolean isLevel12 = fxmlPath != null && fxmlPath.toLowerCase().contains("level12");
+            boolean isLevel11 = fxmlPath != null && fxmlPath.toLowerCase().contains("level11");
+            Node movingObject = subView.lookup("#rectObstacle");
            
             if(isLevel12) {
             MusicManager.play("/com/mycompany/shotmasterfxml/FinalBoss.mp3");
             
-             Node movingObject = subView.lookup("#rectObstacle");
-             
              movingObstacle(movingObject,-140,2.6);
-            } else {
+            } else if(isLevel11) {
+             movingObstacle(movingObject,-100,2.5);
+            MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
+            }
+            else {
             MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
             }
             //Obstacles can be in the shape of rectangles or imported pngs to give more variety to the obstacle design
