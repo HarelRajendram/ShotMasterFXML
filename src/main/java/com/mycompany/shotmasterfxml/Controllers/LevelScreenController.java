@@ -1,10 +1,7 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
 package com.mycompany.shotmasterfxml.Controllers;
 
 import com.mycompany.shotmasterfxml.App;
+import com.mycompany.shotmasterfxml.Game;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
@@ -31,14 +28,8 @@ public class LevelScreenController implements Initializable {
     
     ArrayList<Button> buttons = new ArrayList();
     
-    /**
-     * Initializes the level controller class.
-     * @param url
-     * @param rb
-     */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        
         for (Node node : buttonGrid.getChildren()) {
             if (node instanceof Button) {
                 buttons.add((Button) node);
@@ -46,17 +37,21 @@ public class LevelScreenController implements Initializable {
         }
         
         for (Button button : buttons) {
+            int level = parseLevelNumber(button.getText());
+            boolean unlocked = Game.isUnlocked(level);
+            button.setDisable(!unlocked);
+            
+            int earned = Game.getStars(level);
+            if (earned > 0) {
+                button.setText("Level " + level + " (" + earned + "★)");
+            }
+            
             button.setOnAction(e -> {
              try {
                 
-                FXMLLoader loader = App.setRoot("GameScreen");
-                
+                FXMLLoader loader = App.setRootAndGetLoader("GameScreen");
                 GameScreenController gameController = loader.getController();
-                
-                String levelFile = "/com/mycompany/shotmasterfxml/" + 
-                        button.getText().toLowerCase().replace(" ", "") + ".fxml";
-                
-                gameController.loadSubScene(levelFile);
+                gameController.loadLevel(level);
                 
              } catch (IOException ex) {
                     ex.printStackTrace();
@@ -67,9 +62,16 @@ public class LevelScreenController implements Initializable {
         }
         
     }
+    
+    private int parseLevelNumber(String text) {
+        if (text == null) return 1;
+        String digits = text.replaceAll("\\D+", "");
+        if (digits.isEmpty()) return 1;
+        return Integer.parseInt(digits);
+    }
 
     @FXML
         private void onBackButtonPressed(ActionEvent event) throws IOException {
-        App.setRoot("StartScreen");
+        App.setRootAndGetLoader("StartScreen");
     }
 }

@@ -11,6 +11,9 @@ package com.mycompany.shotmasterfxml;
  */
 public class Physics {
     
+    public static final double GRAVITY = 9.81;
+    public static final double PIXELS_PER_METER = 10;
+    
       
     public static double getTotalTime(double velocity, double angleInDegrees) {
         double angleInRadians = Math.toRadians(angleInDegrees);

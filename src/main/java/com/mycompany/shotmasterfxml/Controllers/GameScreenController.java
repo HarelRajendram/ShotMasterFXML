@@ -2,6 +2,8 @@ package com.mycompany.shotmasterfxml.Controllers;
 
 import com.mycompany.shotmasterfxml.App;
 import com.mycompany.shotmasterfxml.BallAnimator;
+import com.mycompany.shotmasterfxml.Game;
+import com.mycompany.shotmasterfxml.LevelConfig;
 import com.mycompany.shotmasterfxml.MusicManager;
 import com.mycompany.shotmasterfxml.Physics;
 import com.mycompany.shotmasterfxml.Score;
@@ -29,10 +31,13 @@ import javafx.util.Duration;
 
 public class GameScreenController {
     
-   
-    
     private double levelWidth = 800;
     private double levelHeight = 400;
+    
+    private int currentLevel = 1;
+    private int maxShots = 3;
+    private int shotsUsed = 0;
+    private boolean levelWon = false;
     
     @FXML
     private BorderPane mainContainer;
@@ -57,20 +62,18 @@ public class GameScreenController {
     private Label goalLabel;
     @FXML
     private Label victoryLabel;
+    @FXML
+    private Label shotsLabel;
+    @FXML
+    private Label summaryLabel;
+    
+    private ImageView ballSphere;
+    private ImageView soccerNet;
     
     @FXML
     private Button startButton;
     @FXML
     private Button backButton;
-
-    private Score score;
-    @FXML
-    private ImageView ballSphere;
-    @FXML
-    private ImageView soccerNet;
-    @FXML
-    private Rectangle rectObstacle;
-
     
     private double angle = 0;
     private double velocity = 0;
@@ -79,10 +82,11 @@ public class GameScreenController {
     private double initialBallY;
     
     private Line aimLine;
-    
     private BallAnimator animator;
-            
-    
+    private Score score;
+    @FXML
+    private Button resetButton;
+
    
 
     public void initialize() {
@@ -106,6 +110,32 @@ public class GameScreenController {
         
         angle = angleSlider.getValue();
         velocity = velocitySlider.getValue();
+    }
+    
+    public void loadLevel(int level) {
+        this.currentLevel = level;
+        this.shotsUsed = 0;
+        this.levelWon = false;
+
+        LevelConfig config = Game.getConfig(level);
+        this.maxShots = (config != null) ? config.getMaxShots() : 3;
+        updateShotsLabel();
+
+        if (victoryLabel != null) {
+            victoryLabel.setText("");
+            victoryLabel.setVisible(false);
+        }
+        
+        if (summaryLabel != null) {
+            summaryLabel.setText(""); 
+            summaryLabel.setVisible(false); 
+        }
+        
+        if (startButton != null) {
+            startButton.setDisable(false);
+        }
+
+        loadSubScene(Game.levelFxml(level));
     }
 
     public void loadSubScene(String fxmlPath) {
@@ -154,7 +184,6 @@ public class GameScreenController {
             else {
             MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
             }
-            //Obstacles can be in the shape of rectangles or imported pngs to give more variety to the obstacle design
             
             ImageView image = (ImageView) subView.lookup("#pngObstacle");
             if(image != null) {
@@ -182,6 +211,12 @@ public class GameScreenController {
 
     @FXML
     private void onStartButtonPressed(ActionEvent event) {
+        if (levelWon || shotsUsed >= maxShots) {
+            return;
+        }
+        
+        shotsUsed++;
+        updateShotsLabel();
         score.resetShot();
         
         System.out.println("Angle = " + angle);
@@ -203,14 +238,64 @@ public class GameScreenController {
         }
     }
     
+    private void handleShotFinished(double distanceMeters) {
+        if (score.isAGoal()) {
+            levelWon = true;
+            int earnedStars = calculateStars(shotsUsed, maxShots);
+            Game.recordWin(currentLevel, earnedStars);
+            Game.setLastResult(currentLevel, earnedStars, shotsUsed, distanceMeters);
+            updateSummaryLabel();
+
+            victoryLabel.setText("YOU WIN! (" + earnedStars + "★)");
+            victoryLabel.setVisible(true);
+            startButton.setDisable(true);
+            if (aimLine != null) {
+                aimLine.setVisible(false);
+            }
+            return;
+        }
+
+        if (shotsUsed >= maxShots) {
+            startButton.setDisable(true);
+            victoryLabel.setText("OUT OF SHOTS");
+            victoryLabel.setVisible(true);
+            if (aimLine != null) {
+                aimLine.setVisible(false);
+            }
+        } else {
+            startButton.setDisable(false);
+            if (aimLine != null) {
+                aimLine.setVisible(true);
+                updateAimLine();
+            }
+        }
+    }
+    
+    private void updateShotsLabel() {
+        if (shotsLabel != null) {
+            int remaining = Math.max(0, maxShots - shotsUsed);
+            shotsLabel.setText(remaining + " / " + maxShots);
+        }
+    }
+    
         public void updateGoalLabel(int count) {
             goalLabel.setText(String.valueOf(count));
+    }
+        
+    private int calculateStars(int used, int limit) {
+        if (used <= 1) {
+            return 3;
+        }
+        if (used < limit) {
+            return 2;
+        }
+        return 1;
     }
 
     @FXML
     private void onBackButtonPressed(ActionEvent event) throws IOException {
         if (animator != null) animator.stop();
-            App.setRoot("LevelScreen");
+            App.setRootAndGetLoader("LevelScreen");
         }
     
     @FXML
@@ -218,6 +303,15 @@ public class GameScreenController {
         distanceLabel.setText("0.00");
         timeLabel.setText("0.00");
         heightLabel.setText("0.00");
+        
+        shotsUsed = 0;
+        levelWon = false;
+        updateShotsLabel();
+        
+        if (summaryLabel != null) {
+            summaryLabel.setText(""); 
+            summaryLabel.setVisible(false); 
+        }
 
         score.resetShot();
         animator.reset();
@@ -228,6 +322,17 @@ public class GameScreenController {
         }
         
         startButton.setDisable(false);
+    }
+    
+    private void updateSummaryLabel() {
+        if (summaryLabel != null) {
+            String text = "Last: Lv." + Game.getLastLevel()
+                    + " | " + Game.getLastStars() + "★"
+                    + " | Shots: " + Game.getLastShots()
+                    + " | " + String.format("%.2f", Game.getLastDistance()) + "m";
+            summaryLabel.setText(text);
+            summaryLabel.setVisible(true);
+        }
     }
 
     public TextField getVelocityTextField() {

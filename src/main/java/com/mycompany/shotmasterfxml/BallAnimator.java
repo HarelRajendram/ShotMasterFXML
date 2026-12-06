@@ -18,7 +18,6 @@ public class BallAnimator {
     private final double startX, startY;
     private final double levelWidth, levelHeight;
 
-    private double windAccelX = 0; // m/s^2, positive = pushes right
     private BooleanSupplier stopCondition = () -> false;
     private Runnable onFinished = () -> {};
     private AnimationTimer timer;
@@ -34,8 +33,7 @@ public class BallAnimator {
         this.levelWidth = levelWidth;
         this.levelHeight = levelHeight;
     }
-
-    // shared effect, replaces your 3 copy-pasted DropShadows
+    
     public static DropShadow createShadow() {
         DropShadow shadow = new DropShadow();
         shadow.setOffsetX(-10);
@@ -43,12 +41,12 @@ public class BallAnimator {
         return shadow;
     }
 
-    public void setWindAcceleration(double ax) { this.windAccelX = ax; }
+    
+    public void setStopCondition(BooleanSupplier condition) { 
+        this.stopCondition = condition; }
 
-    /** Return true from this to end the shot early (e.g. score::isAGoal). */
-    public void setStopCondition(BooleanSupplier condition) { this.stopCondition = condition; }
-
-    public void setOnFinished(Runnable callback) { this.onFinished = callback; }
+    public void setOnFinished(Runnable callback) { 
+        this.onFinished = callback; }
 
     public void start(double velocity, double angleDegrees) {
         stop();
@@ -72,7 +70,7 @@ public class BallAnimator {
             public void handle(long now) {
                 double t = (now - startTime) / 1_000_000_000.0;
 
-                double x = vx * t + 0.5 * windAccelX * t * t;
+                double x = vx * t;
                 double y = vy * t - 0.5 * GRAVITY * t * t;
 
                 double screenX = startX + x * METERS_TO_PIXELS;
@@ -87,7 +85,7 @@ public class BallAnimator {
                 if (stopCondition.getAsBoolean() || outOfBounds) {
                     finish();
                 }
-                // decreases the outer bounds of the soccer ball for a more precise accuracy of bounds
+                
                 boolean obstacleTouched = false;
                 
                 javafx.geometry.Bounds ballBounds = ball.getBoundsInParent();
@@ -115,7 +113,6 @@ public class BallAnimator {
         timer.start();
     }
 
-    /** Halts the animation without firing onFinished. */
     public void stop() {
         if (timer != null) {
             timer.stop();
@@ -123,7 +120,6 @@ public class BallAnimator {
         }
     }
 
-    /** Stops and puts the ball back at the start. */
     public void reset() {
         stop();
         ball.setEffect(createShadow());

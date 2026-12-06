@@ -6,10 +6,8 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.VBox;
 
 public class StartScreenController {
-
     
     @FXML
     private Label titleLabel;
@@ -18,15 +16,9 @@ public class StartScreenController {
     @FXML
     private Button playButton;
 
-    private void switchToSecondary() throws IOException {
-        
-    }
-
     @FXML
     private void onPlayButtonPressed(ActionEvent event) throws IOException {
-        App.setRoot("LevelScreen");
+        App.setRootAndGetLoader("LevelScreen");
         
     }
-    
-    
 }
