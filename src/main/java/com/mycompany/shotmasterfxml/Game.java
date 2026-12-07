@@ -42,7 +42,8 @@ public final class Game {
 
     public static boolean isUnlocked(int level) {
         if (!isValid(level)) return false;
-        return level == 1 || stars[level - 1] > 0;
+//        return level == 1 || stars[level - 1] > 0;
+        return true;
     }
 
     public static void recordWin(int level, int earnedStars) {

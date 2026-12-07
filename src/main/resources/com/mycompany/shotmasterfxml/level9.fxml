@@ -1,46 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Label?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Rectangle?>
-<?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="400.0" maxWidth="969.0" minHeight="400.0" minWidth="600.0" prefHeight="400.0" prefWidth="969.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane fx:id="levelRoot" prefHeight="560.0" prefWidth="1220.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <VBox fx:id="splitBgBox" fillWidth="true" mouseTransparent="true" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
-            <ImageView fx:id="topBgImage" fitHeight="270.0" fitWidth="960.0" pickOnBounds="true" preserveRatio="false" VBox.vgrow="ALWAYS">
+            <ImageView fx:id="topBgImage" fitHeight="280.0" fitWidth="1220.0" pickOnBounds="true" preserveRatio="false" VBox.vgrow="ALWAYS">
                <image>
                   <Image url="@sunnySky.jpg" />
                </image>
             </ImageView>
-            <Rectangle fx:id="bottomGrassRect" fill="#228B22" height="270.0" stroke="WHITE" strokeWidth="2.0" width="960.0" VBox.vgrow="ALWAYS" />
+            <Rectangle fx:id="bottomGrassRect" fill="#228B22" height="280.0" stroke="WHITE" strokeWidth="2.0" width="1220.0" VBox.vgrow="ALWAYS" />
          </children>
       </VBox>
-      <Label layoutX="822.0" layoutY="158.0" prefHeight="50.0" prefWidth="124.0" text="GOAL" textFill="WHITE">
-         <font>
-            <Font name="Noteworthy Bold" size="29.0" />
-         </font>
-      </Label>
-      <ImageView fx:id="ballSphere" fitHeight="50.0" fitWidth="50.0" layoutX="-3.0" layoutY="7.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="ballSphere" fitHeight="56.0" fitWidth="60.0" layoutX="122.0" layoutY="364.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@soccccer_ball-removebg-preview.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="soccerNet" fitHeight="78.0" fitWidth="92.0" layoutX="822.0" layoutY="266.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="soccerNet" fitHeight="151.0" fitWidth="128.0" layoutX="976.0" layoutY="269.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@soccerGoal.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="pngObstacle" fitHeight="135.0" fitWidth="32.0" layoutX="465.0" layoutY="165.0" pickOnBounds="true" preserveRatio="false">
+      <ImageView fx:id="pngObstacle" fitHeight="176.0" fitWidth="39.0" layoutX="586.0" layoutY="244.0" pickOnBounds="true" preserveRatio="false">
          <image>
             <Image url="@wall.jpeg" />
          </image>
       </ImageView>
-      <Rectangle fx:id="rectObstacle" arcHeight="5.0" arcWidth="5.0" fill="#606f7c" height="105.0" layoutX="370.0" layoutY="195.0" stroke="BLACK" strokeType="INSIDE" width="17.0" />
-      <Rectangle fx:id="rectObstacle1" arcHeight="5.0" arcWidth="5.0" fill="#606f7c" height="90.0" layoutX="600.0" layoutY="210.0" stroke="BLACK" strokeType="INSIDE" width="17.0" />
+      <Rectangle fx:id="rectObstacle" arcHeight="6.0" arcWidth="6.0" fill="#606F7C" height="145.0" layoutX="451.0" layoutY="275.0" stroke="BLACK" strokeType="INSIDE" width="22.0" />
+      <Rectangle fx:id="rectObstacle1" arcHeight="6.0" arcWidth="6.0" fill="#606F7C" height="123.0" layoutX="756.0" layoutY="297.0" stroke="BLACK" strokeType="INSIDE" width="22.0" />
    </children>
 </AnchorPane>

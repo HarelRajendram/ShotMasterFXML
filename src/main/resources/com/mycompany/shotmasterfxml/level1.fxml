@@ -18,12 +18,12 @@
             <Rectangle fx:id="bottomGrassRect" fill="#228B22" height="270.0" stroke="WHITE" strokeWidth="2.0" width="960.0" VBox.vgrow="ALWAYS" />
          </children>
       </VBox>
-      <ImageView fx:id="ballSphere" fitHeight="56.0" fitWidth="60.0" layoutX="110.0" layoutY="850" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="ballSphere" fitHeight="56.0" fitWidth="60.0" layoutX="110.0" layoutY="349.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@soccccer_ball-removebg-preview.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="soccerNet" fitHeight="165.0" fitWidth="190.0" layoutX="1000" layoutY="750" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="soccerNet" fitHeight="151.0" fitWidth="128.0" layoutX="730.0" layoutY="254.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@soccerGoal.png" />
          </image>
