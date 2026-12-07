@@ -158,7 +158,16 @@ public class GameScreenController {
             animator = new BallAnimator(ballSphere, initialBallX, initialBallY, levelWidth, levelHeight);
             animator.setStopCondition(score::isAGoal);
             
-            animator.setOnFinished(() -> startButton.setDisable(false));
+            animator.setOnFinished(() -> {
+                double distance = Physics.getTotalDisplacement(this.velocity,this.angle);
+                handleShotFinished(distance);
+                animator.reset();
+                if(aimLine != null) {
+                aimLine.setVisible(true);
+                updateAimLine();
+                }
+                
+                });
             
             if (subView instanceof Pane) {
                 Pane pane = (Pane) subView;
@@ -171,28 +180,46 @@ public class GameScreenController {
             }
             boolean isLevel12 = fxmlPath != null && fxmlPath.toLowerCase().contains("level12");
             boolean isLevel11 = fxmlPath != null && fxmlPath.toLowerCase().contains("level11");
-            Node movingObject = subView.lookup("#rectObstacle");
+            
+            Node movingObject1 = subView.lookup("#rectObstacle");
+            Node movingObject2 = subView.lookup("#rectObstacle1");
+            Node movingObject3 = subView.lookup("#rectObstacle2");
+            Node movingGoal = subView.lookup("#soccerNet");
            
             if(isLevel12) {
             MusicManager.play("/com/mycompany/shotmasterfxml/FinalBoss.mp3");
             
-             movingObstacle(movingObject,-140,2.6);
+             movingObstacle(movingObject1,-190,3);
+             movingObstacle(movingObject2,-200,3);
+             movingObstacle(movingObject3,-100,2);
+             movingObstacle(movingGoal,-60,6);
+             
             } else if(isLevel11) {
-             movingObstacle(movingObject,-100,2.5);
+             movingObstacle(movingObject1,-100,2.5);
             MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
             }
             else {
             MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
             }
+            //Obstacles can be in the shape of rectangles or imported pngs to give more variety to the obstacle design
             
             ImageView image = (ImageView) subView.lookup("#pngObstacle");
             if(image != null) {
                 animator.addObstacle(image);
             }
             
-             Rectangle obsRect = (Rectangle) subView.lookup("#rectObstacle");
-             if(obsRect != null) {
-                 animator.addObstacle(obsRect);
+            Rectangle obsRect1 = (Rectangle) subView.lookup("#rectObstacle");
+             Rectangle obsRect2 = (Rectangle) subView.lookup("#rectObstacle1");
+             Rectangle obsRect3 = (Rectangle) subView.lookup("#rectObstacle2");
+             
+             if(obsRect1 != null) {
+                 animator.addObstacle(obsRect1);
+             }
+             if(obsRect2 != null) {
+                 animator.addObstacle(obsRect2);
+             }
+             if(obsRect3 != null) {
+                 animator.addObstacle(obsRect3);
              }
              animator.setObstacle(() -> {
              animator.reset();

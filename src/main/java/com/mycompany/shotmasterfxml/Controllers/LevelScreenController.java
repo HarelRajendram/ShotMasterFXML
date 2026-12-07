@@ -43,7 +43,7 @@ public class LevelScreenController implements Initializable {
             
             int earned = Game.getStars(level);
             if (earned > 0) {
-                button.setText("Level " + level + " (" + earned + "★)");
+                button.setStyle("-fx-background-color: #white ; -fx-text-fill: black ; -fx-background-radius: 10px;");
             }
             
             button.setOnAction(e -> {

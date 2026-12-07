@@ -10,7 +10,7 @@
 <AnchorPane maxHeight="400.0" maxWidth="1041.0" minHeight="400.0" minWidth="600.0" prefHeight="400.0" prefWidth="1041.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       
-      <Label layoutX="925.0" layoutY="103.0" prefHeight="26.0" prefWidth="97.0" text="GOAL" textFill="WHITE">
+      <Label layoutX="828.0" layoutY="258.0" prefHeight="26.0" prefWidth="97.0" text="GOAL" textFill="WHITE">
          <font>
             <Font name="Noteworthy Bold" size="29.0" />
          </font>
@@ -25,6 +25,8 @@
             <Image url="@images-removebg-preview.png" />
          </image>
       </ImageView>
-      <Rectangle fx:id="rectObstacle" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="169.0" layoutX="642.0" layoutY="159.0" stroke="BLACK" strokeType="INSIDE" width="17.0" />
+      <Rectangle fx:id="rectObstacle" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="81.0" layoutX="613.0" layoutY="118.0" stroke="BLACK" strokeType="INSIDE" width="17.0" />
+      <Rectangle fx:id="rectObstacle1" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="81.0" layoutX="465.0" layoutY="201.0" stroke="BLACK" strokeType="INSIDE" width="17.0" />
+      <Rectangle fx:id="rectObstacle2" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="81.0" layoutX="782.0" layoutY="212.0" stroke="BLACK" strokeType="INSIDE" width="17.0" />
    </children>
 </AnchorPane>
