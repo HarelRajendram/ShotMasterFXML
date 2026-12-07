@@ -208,6 +208,16 @@ public class GameScreenController {
 
             soccerNet = (ImageView) subView.lookup("#soccerNet");
             
+            if (centerStack != null && bottomGrass != null) {
+                double topRatio = 0.75;
+                if (ballSphere != null) {
+                    ballSphere.layoutYProperty().bind(centerStack.heightProperty().multiply(topRatio).subtract(ballSphere.getFitHeight() * 0.75));
+                }
+                if (soccerNet != null) {
+                    soccerNet.layoutYProperty().bind(centerStack.heightProperty().multiply(topRatio).subtract(soccerNet.getFitHeight() * 0.85));
+                }
+            }
+            
             initialBallX = ballSphere.getLayoutX();
             initialBallY = ballSphere.getLayoutY();
 
@@ -236,6 +246,7 @@ public class GameScreenController {
                 pane.getChildren().add(aimLine);
                 updateAimLine();
             }
+            
             boolean isLevel12 = fxmlPath != null && fxmlPath.toLowerCase().contains("level12");
             boolean isLevel11 = fxmlPath != null && fxmlPath.toLowerCase().contains("level11");
             

@@ -12,7 +12,7 @@ import javafx.scene.image.ImageView;
 public class BallAnimator {
 
     private static final double GRAVITY = 9.81;
-    private static final double METERS_TO_PIXELS = 10;
+    private static final double METERS_TO_PIXELS = 15;
 
     private final ImageView ball;
     private final double startX, startY;
