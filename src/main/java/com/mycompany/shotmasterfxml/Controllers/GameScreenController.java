@@ -165,20 +165,47 @@ public class GameScreenController {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
             Parent subView = loader.load();
-            
+
             levelWidth = subView.prefWidth(-1);
             levelHeight = subView.prefHeight(-1);
-            
+
             if (centerStack != null) {
-                centerStack.getChildren().setAll(subView); 
-                if (winOverlay != null) { 
-                    centerStack.getChildren().add(winOverlay); 
-                } 
-            } else { 
-                mainContainer.setCenter(subView); 
-            } 
-            
-            ballSphere = (ImageView) subView.lookup("#ballSphere");  
+                centerStack.getChildren().setAll(subView);
+                if (winOverlay != null) {
+                    centerStack.getChildren().add(winOverlay);
+                }
+                Rectangle stackClip = new Rectangle();
+                stackClip.widthProperty().bind(centerStack.widthProperty());
+                stackClip.heightProperty().bind(centerStack.heightProperty());
+                centerStack.setClip(stackClip);
+            } else {
+                mainContainer.setCenter(subView);
+            }
+
+            if (subView instanceof javafx.scene.layout.Region && centerStack != null) {
+                javafx.scene.layout.Region subRegion = (javafx.scene.layout.Region) subView;
+                subRegion.setMinSize(0, 0);
+                subRegion.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
+                subRegion.prefWidthProperty().bind(centerStack.widthProperty());
+                subRegion.prefHeightProperty().bind(centerStack.heightProperty());
+            }
+
+            ImageView topBg = (ImageView) subView.lookup("#topBgImage");
+            Rectangle bottomGrass = (Rectangle) subView.lookup("#bottomGrassRect");
+
+            if (centerStack != null && topBg != null && bottomGrass != null) {
+                topBg.fitWidthProperty().bind(centerStack.widthProperty());
+                topBg.fitHeightProperty().bind(centerStack.heightProperty().multiply(0.75));
+
+                bottomGrass.widthProperty().bind(centerStack.widthProperty());
+                bottomGrass.heightProperty().bind(centerStack.heightProperty().multiply(0.25));
+            }
+
+            ballSphere = (ImageView) subView.lookup("#ballSphere");
+            if (ballSphere != null) {
+                ballSphere.setManaged(false);
+            }
+
             soccerNet = (ImageView) subView.lookup("#soccerNet");
             
             initialBallX = ballSphere.getLayoutX();
@@ -204,6 +231,8 @@ public class GameScreenController {
                 aimLine.setStrokeWidth(3.0);
                 aimLine.setStroke(Color.web("#38bdf8"));
                 aimLine.setMouseTransparent(true);
+                aimLine.setManaged(false);
+                aimLine.setClip(new Rectangle(0, 0, Math.max(1.0, levelWidth), Math.max(1.0, levelHeight)));
                 pane.getChildren().add(aimLine);
                 updateAimLine();
             }
