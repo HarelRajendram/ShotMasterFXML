@@ -61,6 +61,18 @@
                 </HBox>
             </children>
         </VBox>
+        
+        <VBox fx:id="loseOverlay" alignment="CENTER" spacing="14.0" visible="false" managed="false"
+            style="-fx-background-color: rgba(15, 23, 42, 0.85); -fx-padding: 28;">
+            <children>
+                <Label fx:id="loseTitleLabel" text="Out of Shots!"
+                        style="-fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold;" />
+                <Label fx:id="loseSummaryLabel" text="No shots remaining."
+                        style="-fx-text-fill: #cbd5e1; -fx-font-size: 15px;" />
+            <Button fx:id="loseRestartButton" text="Restart Level" onAction="#onLoseRestartButtonPressed" />
+            <Button fx:id="loseMenuButton" text="Back to Menu" onAction="#onLoseMenuButtonPressed" />
+            </children>
+        </VBox>
     </center>
 
     <right>

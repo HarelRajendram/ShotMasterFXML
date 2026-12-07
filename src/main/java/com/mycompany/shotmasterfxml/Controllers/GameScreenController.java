@@ -29,17 +29,16 @@ import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
 
-
 public class GameScreenController {
-    
+
     private double levelWidth = 800;
     private double levelHeight = 400;
-    
+
     private int currentLevel = 1;
     private int maxShots = 3;
     private int shotsUsed = 0;
     private boolean levelWon = false;
-    
+
     @FXML
     private BorderPane mainContainer;
     @FXML
@@ -50,7 +49,7 @@ public class GameScreenController {
     private TextField velocityTextField;
     @FXML
     private TextField angleTextField;
-    
+
     @FXML
     private VBox goalStats;
     @FXML
@@ -67,73 +66,85 @@ public class GameScreenController {
     private Label shotsLabel;
     @FXML
     private Label summaryLabel;
-    
+
     @FXML
     private VBox winOverlay;
     @FXML
-    private Label winTitleLabel; 
+    private Label winTitleLabel;
     @FXML
-    private Label winStarsLabel; 
+    private Label winStarsLabel;
     @FXML
-    private Label winSummaryLabel; 
+    private Label winSummaryLabel;
+
+    @FXML
+    private VBox loseOverlay;
+    @FXML
+    private Label loseTitleLabel;
+    @FXML
+    private Label loseSummaryLabel;
+    @FXML
+    private Button loseRestartButton;
+    @FXML
+    private Button loseMenuButton;
+
     @FXML
     private Button restartLevelButton;
     @FXML
     private Button nextLevelButton;
-    
-    private ImageView ballSphere;
-    private ImageView soccerNet;
-    
     @FXML
     private Button startButton;
     @FXML
     private Button backButton;
     @FXML
     private Button resetButton;
-    
+
+    private ImageView ballSphere;
+    private ImageView soccerNet;
+
     private double angle = 0;
     private double velocity = 0;
-    
+
     private double initialBallX;
     private double initialBallY;
-    
+
     private Line aimLine;
     private BallAnimator animator;
     private StackPane centerStack;
     private Score score;
-    
-   
 
     public void initialize() {
         this.score = new Score(this);
-        
+
         centerStack = new StackPane();
-        if (winOverlay != null) { 
-            centerStack.getChildren().add(winOverlay); 
-        } 
-        mainContainer.setCenter(centerStack); 
-        hideWinOverlay();
-        
+        if (winOverlay != null) {
+            centerStack.getChildren().add(winOverlay);
+        }
+        if (loseOverlay != null) {
+            centerStack.getChildren().add(loseOverlay);
+        }
+        mainContainer.setCenter(centerStack);
+        hideOverlays();
+
         angleSlider.valueProperty().addListener((obs, oldValue, newValue) -> {
             angle = newValue.doubleValue();
             updateAimLine();
         });
-        
+
         velocitySlider.valueProperty().addListener((obs, oldValue, newValue) -> {
             velocity = newValue.doubleValue();
-            
+
             if (velocity == 0 && animator != null) {
                 animator.stop();
             }
         });
-        
+
         angleTextField.textProperty().bind(angleSlider.valueProperty().asString("%.2f"));
         velocityTextField.textProperty().bind(velocitySlider.valueProperty().asString("%.2f"));
-        
+
         angle = angleSlider.getValue();
         velocity = velocitySlider.getValue();
     }
-    
+
     public void loadLevel(int level) {
         this.currentLevel = level;
         this.shotsUsed = 0;
@@ -142,18 +153,18 @@ public class GameScreenController {
         LevelConfig config = Game.getConfig(level);
         this.maxShots = (config != null) ? config.getMaxShots() : 3;
         updateShotsLabel();
-        hideWinOverlay();
+        hideOverlays();
 
         if (victoryLabel != null) {
             victoryLabel.setText("");
             victoryLabel.setVisible(false);
         }
-        
+
         if (summaryLabel != null) {
-            summaryLabel.setText(""); 
-            summaryLabel.setVisible(false); 
+            summaryLabel.setText("");
+            summaryLabel.setVisible(false);
         }
-        
+
         if (startButton != null) {
             startButton.setDisable(false);
         }
@@ -174,6 +185,10 @@ public class GameScreenController {
                 if (winOverlay != null) {
                     centerStack.getChildren().add(winOverlay);
                 }
+                if (loseOverlay != null) {
+                    centerStack.getChildren().add(loseOverlay);
+                }
+
                 Rectangle stackClip = new Rectangle();
                 stackClip.widthProperty().bind(centerStack.widthProperty());
                 stackClip.heightProperty().bind(centerStack.heightProperty());
@@ -296,37 +311,36 @@ public class GameScreenController {
         if (levelWon || shotsUsed >= maxShots) {
             return;
         }
-        
+
         shotsUsed++;
         updateShotsLabel();
         score.resetShot();
-        
+
         System.out.println("Angle = " + angle);
         System.out.println("Velocity = " + velocity);
 
         double distance = Physics.getTotalDisplacement(this.velocity, this.angle);
         distanceLabel.setText(String.format("%.2f", distance));
-        
+
         double time = Physics.getTotalTime(this.velocity, this.angle);
         timeLabel.setText(String.format("%.2f", time));
-        
+
         double height = Physics.getMaxHeight(this.velocity, this.angle);
         heightLabel.setText(String.format("%.2f", height));
-        
+
         animator.start(velocity, angle);
         startButton.setDisable(true);
-        if(aimLine != null) {
+        if (aimLine != null) {
             aimLine.setVisible(false);
         }
     }
-    
+
     private void handleShotFinished(double distanceMeters) {
         if (score.isAGoal()) {
             levelWon = true;
             int earnedStars = calculateStars(shotsUsed, maxShots);
             Game.recordWin(currentLevel, earnedStars);
             Game.setLastResult(currentLevel, earnedStars, shotsUsed, distanceMeters);
-            updateSummaryLabel();
 
             victoryLabel.setText("YOU WIN! (" + earnedStars + "★)");
             victoryLabel.setVisible(true);
@@ -345,6 +359,7 @@ public class GameScreenController {
             if (aimLine != null) {
                 aimLine.setVisible(false);
             }
+            showLoseOverlay();
         } else {
             startButton.setDisable(false);
             if (aimLine != null) {
@@ -353,7 +368,7 @@ public class GameScreenController {
             }
         }
     }
-    
+
     private void showWinOverlay() {
         if (winOverlay == null) {
             return;
@@ -375,37 +390,44 @@ public class GameScreenController {
         winOverlay.setManaged(true);
         winOverlay.toFront();
     }
-    
-    private void hideWinOverlay() {
+
+    private void showLoseOverlay() {
+        if (loseOverlay == null) {
+            return;
+        }
+        if (loseTitleLabel != null) {
+            loseTitleLabel.setText("Out of Shots!");
+        }
+        if (loseSummaryLabel != null) {
+            loseSummaryLabel.setText("Level " + currentLevel + " — Used " + shotsUsed + " / " + maxShots + " shots.");
+        }
+        loseOverlay.setVisible(true);
+        loseOverlay.setManaged(true);
+        loseOverlay.toFront();
+    }
+
+    private void hideOverlays() {
         if (winOverlay != null) {
             winOverlay.setVisible(false);
             winOverlay.setManaged(false);
         }
-    }
-    
-    @FXML
-    private void onRestartLevelButtonPressed(ActionEvent event) throws IOException {
-        onResetButtonPressed(event);
-    }
-
-    @FXML
-    private void onNextLevelButtonPressed(ActionEvent event) {
-        if (currentLevel < Game.LEVEL_COUNT) {
-            loadLevel(currentLevel + 1);
+        if (loseOverlay != null) {
+            loseOverlay.setVisible(false);
+            loseOverlay.setManaged(false);
         }
     }
-    
+
     private void updateShotsLabel() {
         if (shotsLabel != null) {
             int remaining = Math.max(0, maxShots - shotsUsed);
             shotsLabel.setText(remaining + " / " + maxShots);
         }
     }
-    
-        public void updateGoalLabel(int count) {
-            goalLabel.setText(String.valueOf(count));
+
+    public void updateGoalLabel(int count) {
+        goalLabel.setText(String.valueOf(count));
     }
-        
+
     private int calculateStars(int used, int limit) {
         if (used <= 1) {
             return 3;
@@ -417,48 +439,63 @@ public class GameScreenController {
     }
 
     @FXML
-    private void onBackButtonPressed(ActionEvent event) throws IOException {
-        if (animator != null) animator.stop();
-            App.setRootAndGetLoader("LevelScreen");
+    private void onLoseRestartButtonPressed(ActionEvent event) throws IOException {
+        onResetButtonPressed(event);
+    }
+
+    @FXML
+    private void onLoseMenuButtonPressed(ActionEvent event) throws IOException {
+        if (animator != null) {
+            animator.stop();
         }
-    
+        App.setRootAndGetLoader("LevelScreen");
+    }
+
+    @FXML
+    private void onRestartLevelButtonPressed(ActionEvent event) throws IOException {
+        onResetButtonPressed(event);
+    }
+
+    @FXML
+    private void onNextLevelButtonPressed(ActionEvent event) {
+        if (currentLevel < Game.LEVEL_COUNT) {
+            loadLevel(currentLevel + 1);
+        }
+    }
+
+    @FXML
+    private void onBackButtonPressed(ActionEvent event) throws IOException {
+        if (animator != null) {
+            animator.stop();
+        }
+        App.setRootAndGetLoader("LevelScreen");
+    }
+
     @FXML
     private void onResetButtonPressed(ActionEvent event) throws IOException {
         distanceLabel.setText("0.00");
         timeLabel.setText("0.00");
         heightLabel.setText("0.00");
-        
+
         shotsUsed = 0;
         levelWon = false;
         updateShotsLabel();
-        hideWinOverlay();
-        
+        hideOverlays();
+
         if (summaryLabel != null) {
-            summaryLabel.setText(""); 
-            summaryLabel.setVisible(false); 
+            summaryLabel.setText("");
+            summaryLabel.setVisible(false);
         }
 
         score.resetShot();
         animator.reset();
 
-        if(aimLine != null) {
+        if (aimLine != null) {
             aimLine.setVisible(true);
             updateAimLine();
         }
-        
+
         startButton.setDisable(false);
-    }
-    
-    private void updateSummaryLabel() {
-        if (summaryLabel != null) {
-            String text = "Last Win\n"
-                    + "Level: " + Game.getLastLevel() + "\n"
-                    + "Stars: " + Game.getLastStars() + " / 3\n"
-                    + "Shots: " + Game.getLastShots() + "\n"
-                    + "Dist: " + String.format("%.2f", Game.getLastDistance()) + " m";
-            summaryLabel.setText(text);
-            summaryLabel.setVisible(true);
-        }
     }
 
     public TextField getVelocityTextField() {
@@ -476,35 +513,35 @@ public class GameScreenController {
     public ImageView getBallSphere1() {
         return this.soccerNet;
     }
-    
+
     public Label getVictoryLabel() {
         return victoryLabel;
     }
-    
+
     private void updateAimLine() {
         if (aimLine == null || ballSphere == null) {
             return;
+        }
+
+        double ballWidth = ballSphere.getFitWidth();
+        double ballHeight = ballSphere.getFitHeight();
+
+        double centerX = initialBallX + ballWidth / 2;
+        double HeightY = initialBallY + ballHeight / 2;
+        double length = 40.0;
+
+        double radians = Math.toRadians(-angle);
+
+        aimLine.setStartX(centerX);
+        aimLine.setStartY(HeightY);
+
+        aimLine.setEndX(centerX + length * Math.cos(radians));
+        aimLine.setEndY(HeightY + length * Math.sin(radians));
     }
-    
-    double ballWidth = ballSphere.getFitWidth();
-    double ballHeight = ballSphere.getFitHeight();
-    
-    double centerX = initialBallX + ballWidth / 2;
-    double HeightY = initialBallY + ballHeight / 2;
-    double length = 40.0;
-    
-    double radians = Math.toRadians(-angle);
-    
-    aimLine.setStartX(centerX);
-    aimLine.setStartY(HeightY);
-    
-    aimLine.setEndX(centerX + length * Math.cos(radians));
-    aimLine.setEndY(HeightY + length * Math.sin(radians));
-    
-    }
-    public void movingObstacle(Node obs,double distance, double durationTime) {
-        if(obs != null) {
-            TranslateTransition tt = new TranslateTransition(Duration.seconds(durationTime),obs);
+
+    public void movingObstacle(Node obs, double distance, double durationTime) {
+        if (obs != null) {
+            TranslateTransition tt = new TranslateTransition(Duration.seconds(durationTime), obs);
             tt.setFromY(0);
             tt.setByY(distance);
             tt.setAutoReverse(true);
