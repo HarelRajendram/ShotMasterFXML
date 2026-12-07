@@ -22,6 +22,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
@@ -67,6 +68,19 @@ public class GameScreenController {
     @FXML
     private Label summaryLabel;
     
+    @FXML
+    private VBox winOverlay;
+    @FXML
+    private Label winTitleLabel; 
+    @FXML
+    private Label winStarsLabel; 
+    @FXML
+    private Label winSummaryLabel; 
+    @FXML
+    private Button restartLevelButton;
+    @FXML
+    private Button nextLevelButton;
+    
     private ImageView ballSphere;
     private ImageView soccerNet;
     
@@ -74,6 +88,8 @@ public class GameScreenController {
     private Button startButton;
     @FXML
     private Button backButton;
+    @FXML
+    private Button resetButton;
     
     private double angle = 0;
     private double velocity = 0;
@@ -83,14 +99,20 @@ public class GameScreenController {
     
     private Line aimLine;
     private BallAnimator animator;
+    private StackPane centerStack;
     private Score score;
-    @FXML
-    private Button resetButton;
-
+    
    
 
     public void initialize() {
         this.score = new Score(this);
+        
+        centerStack = new StackPane();
+        if (winOverlay != null) { 
+            centerStack.getChildren().add(winOverlay); 
+        } 
+        mainContainer.setCenter(centerStack); 
+        hideWinOverlay();
         
         angleSlider.valueProperty().addListener((obs, oldValue, newValue) -> {
             angle = newValue.doubleValue();
@@ -120,6 +142,7 @@ public class GameScreenController {
         LevelConfig config = Game.getConfig(level);
         this.maxShots = (config != null) ? config.getMaxShots() : 3;
         updateShotsLabel();
+        hideWinOverlay();
 
         if (victoryLabel != null) {
             victoryLabel.setText("");
@@ -146,7 +169,14 @@ public class GameScreenController {
             levelWidth = subView.prefWidth(-1);
             levelHeight = subView.prefHeight(-1);
             
-            mainContainer.setCenter(subView); 
+            if (centerStack != null) {
+                centerStack.getChildren().setAll(subView); 
+                if (winOverlay != null) { 
+                    centerStack.getChildren().add(winOverlay); 
+                } 
+            } else { 
+                mainContainer.setCenter(subView); 
+            } 
             
             ballSphere = (ImageView) subView.lookup("#ballSphere");  
             soccerNet = (ImageView) subView.lookup("#soccerNet");
@@ -158,7 +188,7 @@ public class GameScreenController {
             animator = new BallAnimator(ballSphere, initialBallX, initialBallY, levelWidth, levelHeight);
             animator.setStopCondition(score::isAGoal);
             
-            animator.setOnFinished(() -> startButton.setDisable(false));
+            animator.setOnFinished(() -> handleShotFinished(Physics.getTotalDisplacement(this.velocity, this.angle)));
             
             if (subView instanceof Pane) {
                 Pane pane = (Pane) subView;
@@ -194,14 +224,11 @@ public class GameScreenController {
              if(obsRect != null) {
                  animator.addObstacle(obsRect);
              }
-             animator.setObstacle(() -> {
-             animator.reset();
-             startButton.setDisable(false);
-             if(aimLine != null) {
-                    aimLine.setVisible(true);
-                    updateAimLine();
-                }
-             });
+            
+            animator.setObstacle(() -> {
+                animator.reset();
+                handleShotFinished(Physics.getTotalDisplacement(this.velocity, this.angle));
+            });
             
         } catch (IOException e) {
             System.err.println("Error loading sub-FXML file: " + fxmlPath);
@@ -252,6 +279,7 @@ public class GameScreenController {
             if (aimLine != null) {
                 aimLine.setVisible(false);
             }
+            showWinOverlay();
             return;
         }
 
@@ -268,6 +296,47 @@ public class GameScreenController {
                 aimLine.setVisible(true);
                 updateAimLine();
             }
+        }
+    }
+    
+    private void showWinOverlay() {
+        if (winOverlay == null) {
+            return;
+        }
+        if (winTitleLabel != null) {
+            winTitleLabel.setText("Level " + Game.getLastLevel() + " Complete!");
+        }
+        if (winStarsLabel != null) {
+            winStarsLabel.setText("Stars: " + Game.getLastStars() + " ★");
+        }
+        if (winSummaryLabel != null) {
+            winSummaryLabel.setText("Shots: " + Game.getLastShots()
+                    + " | Distance: " + String.format("%.2f", Game.getLastDistance()) + "m");
+        }
+        if (nextLevelButton != null) {
+            nextLevelButton.setDisable(currentLevel >= Game.LEVEL_COUNT);
+        }
+        winOverlay.setVisible(true);
+        winOverlay.setManaged(true);
+        winOverlay.toFront();
+    }
+    
+    private void hideWinOverlay() {
+        if (winOverlay != null) {
+            winOverlay.setVisible(false);
+            winOverlay.setManaged(false);
+        }
+    }
+    
+    @FXML
+    private void onRestartLevelButtonPressed(ActionEvent event) throws IOException {
+        onResetButtonPressed(event);
+    }
+
+    @FXML
+    private void onNextLevelButtonPressed(ActionEvent event) {
+        if (currentLevel < Game.LEVEL_COUNT) {
+            loadLevel(currentLevel + 1);
         }
     }
     
@@ -307,6 +376,7 @@ public class GameScreenController {
         shotsUsed = 0;
         levelWon = false;
         updateShotsLabel();
+        hideWinOverlay();
         
         if (summaryLabel != null) {
             summaryLabel.setText(""); 
@@ -326,10 +396,11 @@ public class GameScreenController {
     
     private void updateSummaryLabel() {
         if (summaryLabel != null) {
-            String text = "Last: Lv." + Game.getLastLevel()
-                    + " | " + Game.getLastStars() + "★"
-                    + " | Shots: " + Game.getLastShots()
-                    + " | " + String.format("%.2f", Game.getLastDistance()) + "m";
+            String text = "Last Win\n"
+                    + "Level: " + Game.getLastLevel() + "\n"
+                    + "Stars: " + Game.getLastStars() + " / 3\n"
+                    + "Shots: " + Game.getLastShots() + "\n"
+                    + "Dist: " + String.format("%.2f", Game.getLastDistance()) + " m";
             summaryLabel.setText(text);
             summaryLabel.setVisible(true);
         }

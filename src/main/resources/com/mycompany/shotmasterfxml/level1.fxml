@@ -1,31 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Label?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.shape.Rectangle?>
-<?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="400.0" maxWidth="600.0" minHeight="400.0" minWidth="600.0" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane prefHeight="540.0" prefWidth="960.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="140.0" layoutX="429.0" layoutY="152.0" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="157.0" />
-      
-      <ImageView fx:id="ballSphere" fitHeight="56.0" fitWidth="60.0" layoutX="39.0" layoutY="228.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fitHeight="270.0" fitWidth="960.0" layoutX="0.0" layoutY="0.0" pickOnBounds="true" preserveRatio="false">
+         <image>
+            <Image url="@soccerField.png" />
+         </image>
+      </ImageView>
+
+      <Rectangle fill="#2e7d32" height="270.0" layoutX="0.0" layoutY="270.0" stroke="WHITE" strokeWidth="2.0" width="960.0" />
+
+      <ImageView fx:id="ballSphere" fitHeight="56.0" fitWidth="60.0" layoutX="110.0" layoutY="225.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@soccccer_ball-removebg-preview.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="soccerNet" fitHeight="157.0" fitWidth="183.0" layoutX="351.0" layoutY="152.0" pickOnBounds="true" preserveRatio="true">
+
+      <ImageView fx:id="soccerNet" fitHeight="165.0" fitWidth="190.0" layoutX="690.0" layoutY="125.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@images-removebg-preview.png" />
+            <Image url="@soccerGoal.png" />
          </image>
       </ImageView>
-      
-      <Label layoutX="482.0" layoutY="88.0" prefHeight="50.0" prefWidth="124.0" text="GOAL" textFill="WHITE">
-         <font>
-            <Font name="Noteworthy Bold" size="29.0" />
-         </font>
-      </Label>
    </children>
 </AnchorPane>

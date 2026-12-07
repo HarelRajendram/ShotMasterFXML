@@ -25,9 +25,9 @@ public final class Game {
         return isValid(level) ? LevelConfig.forLevel(level) : null;
     }
 
-    public static int getMaxShots(int level) {
+   public static int getMaxShots(int level) {
     LevelConfig config = getConfig(level);
-    return config.getMaxShots();
+    return config != null ? config.getMaxShots() : 0;
 } 
 
     public static int getStars(int level) {

@@ -34,6 +34,34 @@
             </children>
         </AnchorPane>
     </bottom>
+    
+    <center>
+        <VBox fx:id="winOverlay" alignment="CENTER" maxHeight="320.0" maxWidth="480.0" spacing="16.0" style="-fx-background-color: #20B2AA; -fx-background-radius: 14px; -fx-padding: 20px;" visible="false" managed="false" BorderPane.alignment="CENTER">
+            <children>
+                <Label fx:id="winTitleLabel" text="Level Complete!" textFill="WHITE">
+                    <font>
+                        <Font name="System Bold" size="30" />
+                    </font>
+                </Label>
+                <Label fx:id="winStarsLabel" text="Stars: 3 ★" textFill="#fbbf24">
+                    <font>
+                        <Font name="System Bold" size="25" />
+                    </font>
+                </Label>
+                <Label fx:id="winSummaryLabel" text="" textFill="#e2e8f0" wrapText="true">
+                    <font>
+                        <Font size="20" />
+                    </font>
+                </Label>
+                <HBox alignment="CENTER" spacing="14.0">
+                    <children>
+                        <Button fx:id="restartLevelButton" mnemonicParsing="false" onAction="#onRestartLevelButtonPressed" prefHeight="44" prefWidth="125" style="-fx-background-color: #f59e0b; -fx-text-fill: #0f172a; -fx-background-radius: 8px; -fx-font-weight: bold;" text="restart" />
+                        <Button fx:id="nextLevelButton" mnemonicParsing="false" onAction="#onNextLevelButtonPressed" prefHeight="44" prefWidth="125" style="-fx-background-color: #22c55e; -fx-text-fill: white; -fx-background-radius: 8px; -fx-font-weight: bold;" text="next" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </center>
 
     <right>
       <StackPane alignment="TOP_CENTER" BorderPane.alignment="CENTER">

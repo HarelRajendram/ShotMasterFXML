@@ -42,8 +42,11 @@ public class LevelScreenController implements Initializable {
             button.setDisable(!unlocked);
             
             int earned = Game.getStars(level);
+            String starsVisual = "★".repeat(Math.max(0, earned)) + "☆".repeat(Math.max(0, 3 - earned));
             if (earned > 0) {
-                button.setText("Level " + level + " (" + earned + "★)");
+                button.setText("Level " + level + "\n" + starsVisual + " (" + earned + "/3)");
+            } else {
+                button.setText("Level " + level + "\n☆☆☆");
             }
             
             button.setOnAction(e -> {
