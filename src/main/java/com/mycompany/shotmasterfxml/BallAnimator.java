@@ -34,14 +34,6 @@ public class BallAnimator {
         this.levelHeight = levelHeight;
     }
     
-    public static DropShadow createShadow() {
-        DropShadow shadow = new DropShadow();
-        shadow.setOffsetX(-10);
-        shadow.setOffsetY(10);
-        return shadow;
-    }
-
-    
     public void setStopCondition(BooleanSupplier condition) { 
         this.stopCondition = condition; }
 
@@ -59,10 +51,10 @@ public class BallAnimator {
         MotionBlur blur = new MotionBlur();
         blur.setRadius(10.0);
         blur.setAngle(45.0);
-        blur.setInput(createShadow());
 
         ball.setLayoutX(startX);
         ball.setLayoutY(startY);
+        ball.setRotate(0);
         ball.setEffect(blur);
 
         timer = new AnimationTimer() {
@@ -78,6 +70,10 @@ public class BallAnimator {
 
                 ball.setLayoutX(screenX);
                 ball.setLayoutY(screenY);
+                
+                double spinDirection = (vx >= 0) ? 1.0 : -1.0;
+                double degreesPerSecond = 1440;
+                ball.setRotate(t * degreesPerSecond * spinDirection);
 
                 if (stopCondition != null && stopCondition.getAsBoolean()) {
                     finish();
@@ -116,7 +112,6 @@ public class BallAnimator {
 
                 if (obstacleTouched) {
                     stop();
-                    ball.setEffect(createShadow());
                     if (obstaclesHit != null) {
                         obstaclesHit.run();
                     }
@@ -135,14 +130,13 @@ public class BallAnimator {
 
     public void reset() {
         stop();
-        ball.setEffect(createShadow());
         ball.setLayoutX(startX);
         ball.setLayoutY(startY);
+        ball.setRotate(0);
     }
 
     private void finish() {
         stop();
-        ball.setEffect(createShadow());
         onFinished.run();
     }
     public void addObstacle(Node obstacle) {

@@ -213,7 +213,6 @@ public class GameScreenController {
             soccerNet = (ImageView) subView.lookup("#soccerNet");
 
             if (ballSphere != null) {
-                ballSphere.setEffect(BallAnimator.createShadow());
                 animator = new BallAnimator(ballSphere, initialBallX, initialBallY, levelWidth, levelHeight);
                 animator.setStopCondition(score::isAGoal);
 
