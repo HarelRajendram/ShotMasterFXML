@@ -51,16 +51,14 @@ public class LevelScreenController implements Initializable {
             }
             
             button.setOnAction(e -> {
-             try {
-                
-                FXMLLoader loader = App.setRootAndGetLoader("GameScreen");
-                GameScreenController gameController = loader.getController();
-                gameController.loadLevel(level);
-                
-             } catch (IOException ex) {
+                try {
+                    System.out.println("Level clicked: " + level);
+                    FXMLLoader loader = App.setRootAndGetLoader("GameScreen");
+                    GameScreenController gameController = loader.getController();
+                    gameController.loadLevel(level);
+                } catch (Exception ex) {
                     ex.printStackTrace();
                 }
-            
             });
             
         }

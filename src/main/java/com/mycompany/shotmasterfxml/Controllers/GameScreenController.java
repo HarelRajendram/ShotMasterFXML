@@ -8,6 +8,8 @@ import com.mycompany.shotmasterfxml.MusicManager;
 import com.mycompany.shotmasterfxml.Physics;
 import com.mycompany.shotmasterfxml.Score;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import javafx.animation.Animation;
 import javafx.animation.TranslateTransition;
 import javafx.event.ActionEvent;
@@ -22,6 +24,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
@@ -109,6 +112,8 @@ public class GameScreenController {
     private Rectangle obsRect2;
     private Rectangle obsRect3;
 
+    private final List<TranslateTransition> activeTransitions = new ArrayList<>();
+
     private double angle = 0;
     private double velocity = 0;
 
@@ -162,6 +167,8 @@ public class GameScreenController {
         this.shotsUsed = 0;
         this.levelWon = false;
 
+        stopActiveTransitions();
+
         LevelConfig config = Game.getConfig(level);
         this.maxShots = (config != null) ? config.getMaxShots() : 3;
         updateShotsLabel();
@@ -186,6 +193,8 @@ public class GameScreenController {
 
     public void loadSubScene(String fxmlPath) {
         try {
+            stopActiveTransitions();
+
             FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
             Parent subView = loader.load();
 
@@ -209,8 +218,8 @@ public class GameScreenController {
                 mainContainer.setCenter(subView);
             }
 
-            if (subView instanceof javafx.scene.layout.Region && centerStack != null) {
-                javafx.scene.layout.Region subRegion = (javafx.scene.layout.Region) subView;
+            if (subView instanceof Region && centerStack != null) {
+                Region subRegion = (Region) subView;
                 subRegion.setMinSize(0, 0);
                 subRegion.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
             }
@@ -252,38 +261,57 @@ public class GameScreenController {
                 pane.getChildren().add(aimLine);
             }
 
-            boolean isLevel12 = fxmlPath != null && fxmlPath.toLowerCase().contains("level12");
-            boolean isLevel11 = fxmlPath != null && fxmlPath.toLowerCase().contains("level11");
-
-            Node movingObject1 = subView.lookup("#rectObstacle");
-            Node movingObject2 = subView.lookup("#rectObstacle1");
-            Node movingObject3 = subView.lookup("#rectObstacle2");
-            Node movingGoal = subView.lookup("#soccerNet");
-
-            if (isLevel12) {
-                MusicManager.play("/com/mycompany/shotmasterfxml/FinalBoss.mp3");
-                movingObstacle(movingObject1, -190, 3);
-                movingObstacle(movingObject2, -200, 3);
-                movingObstacle(movingObject3, -100, 2);
-                movingObstacle(movingGoal, -60, 6);
-            } else if (isLevel11) {
-                movingObstacle(movingObject1, -100, 2.5);
-                MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
-            } else {
-                MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
-            }
-
             pngObstacle = (ImageView) subView.lookup("#pngObstacle");
             obsRect1 = (Rectangle) subView.lookup("#rectObstacle");
             obsRect2 = (Rectangle) subView.lookup("#rectObstacle1");
             obsRect3 = (Rectangle) subView.lookup("#rectObstacle2");
 
             layoutPlayfieldEntities();
+            configureLevelMotion(fxmlPath);
 
         } catch (IOException e) {
             System.err.println("Error loading sub-FXML file: " + fxmlPath);
             e.printStackTrace();
         }
+    }
+
+    private void configureLevelMotion(String fxmlPath) {
+        String lower = (fxmlPath != null) ? fxmlPath.toLowerCase() : "";
+        boolean isLevel10 = lower.contains("level10");
+        boolean isLevel11 = lower.contains("level11");
+        boolean isLevel12 = lower.contains("level12");
+
+        if (isLevel12) {
+            MusicManager.play("/com/mycompany/shotmasterfxml/FinalBoss.mp3");
+            movingObstacle(obsRect1, -135, 2.4);
+            movingObstacle(obsRect2, -145, 2.2);
+            movingObstacle(obsRect3, -110, 1.9);
+            movingObstacle(soccerNet, -55, 4.5);
+        } else if (isLevel11) {
+            movingObstacle(obsRect1, -110, 2.3);
+            movingObstacle(obsRect2, -90, 2.7);
+            movingObstacle(obsRect3, -85, 2.1);
+            MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
+        } else if (isLevel10) {
+            movingObstacle(obsRect1, -95, 2.8);
+            MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
+        } else {
+            MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
+        }
+    }
+
+    private void stopActiveTransitions() {
+        for (TranslateTransition tt : activeTransitions) {
+            if (tt != null) {
+                tt.stop();
+                Node node = tt.getNode();
+                if (node != null) {
+                    node.setTranslateX(0);
+                    node.setTranslateY(0);
+                }
+            }
+        }
+        activeTransitions.clear();
     }
 
     private void layoutPlayfieldEntities() {
@@ -311,7 +339,7 @@ public class GameScreenController {
             initialBallX = ballX;
             initialBallY = ballY;
 
-            if (!shotInProgress && !levelWon) {
+            if (!shotInProgress && !levelWon && shotsUsed == 0) {
                 ballSphere.setLayoutX(ballX);
                 ballSphere.setLayoutY(ballY);
                 ballSphere.setTranslateX(0);
@@ -334,6 +362,8 @@ public class GameScreenController {
             soccerNet.setTranslateY(0);
         }
 
+        layoutObstacles(w, h, grassTopY);
+
         levelWidth = w;
         levelHeight = h;
 
@@ -341,6 +371,77 @@ public class GameScreenController {
             rebuildAnimator();
         }
         updateAimLine();
+    }
+
+    private void layoutObstacles(double w, double h, double grassTopY) {
+        if (pngObstacle != null) {
+            boolean showWall = (currentLevel == 9);
+            pngObstacle.setVisible(showWall);
+            pngObstacle.setManaged(false);
+            if (showWall) {
+                double wallW = Math.max(22.0, w * 0.032);
+                double wallH = Math.max(85.0, grassTopY * 0.42);
+                pngObstacle.setFitWidth(wallW);
+                pngObstacle.setFitHeight(wallH);
+                pngObstacle.setLayoutX(w * 0.48);
+                pngObstacle.setLayoutY(grassTopY - wallH);
+                pngObstacle.setTranslateX(0);
+                pngObstacle.setTranslateY(0);
+            }
+        }
+
+        switch (currentLevel) {
+            case 7:
+                positionObstacleRect(obsRect1, w * 0.46, grassTopY - h * 0.24, Math.max(14.0, w * 0.016), h * 0.24);
+                positionObstacleRect(obsRect2, 0, 0, 0, 0);
+                positionObstacleRect(obsRect3, 0, 0, 0, 0);
+                break;
+            case 8:
+                positionObstacleRect(obsRect1, w * 0.40, grassTopY - h * 0.22, Math.max(14.0, w * 0.016), h * 0.22);
+                positionObstacleRect(obsRect2, w * 0.58, grassTopY - h * 0.30, Math.max(14.0, w * 0.016), h * 0.30);
+                positionObstacleRect(obsRect3, 0, 0, 0, 0);
+                break;
+            case 9:
+                positionObstacleRect(obsRect1, w * 0.38, grassTopY - h * 0.26, Math.max(16.0, w * 0.018), h * 0.26);
+                positionObstacleRect(obsRect2, w * 0.62, grassTopY - h * 0.22, Math.max(16.0, w * 0.018), h * 0.22);
+                positionObstacleRect(obsRect3, 0, 0, 0, 0);
+                break;
+            case 10:
+                positionObstacleRect(obsRect1, w * 0.50, grassTopY - h * 0.26, Math.max(16.0, w * 0.018), h * 0.26);
+                positionObstacleRect(obsRect2, 0, 0, 0, 0);
+                positionObstacleRect(obsRect3, 0, 0, 0, 0);
+                break;
+            case 11:
+                positionObstacleRect(obsRect1, w * 0.38, grassTopY - h * 0.25, Math.max(16.0, w * 0.018), h * 0.25);
+                positionObstacleRect(obsRect2, w * 0.54, grassTopY - h * 0.22, Math.max(16.0, w * 0.018), h * 0.22);
+                positionObstacleRect(obsRect3, w * 0.68, grassTopY - h * 0.20, Math.max(16.0, w * 0.018), h * 0.20);
+                break;
+            case 12:
+                positionObstacleRect(obsRect1, w * 0.36, grassTopY - h * 0.28, Math.max(16.0, w * 0.020), h * 0.28);
+                positionObstacleRect(obsRect2, w * 0.52, grassTopY - h * 0.30, Math.max(16.0, w * 0.020), h * 0.30);
+                positionObstacleRect(obsRect3, w * 0.68, grassTopY - h * 0.25, Math.max(16.0, w * 0.020), h * 0.25);
+                break;
+            default:
+                positionObstacleRect(obsRect1, 0, 0, 0, 0);
+                positionObstacleRect(obsRect2, 0, 0, 0, 0);
+                positionObstacleRect(obsRect3, 0, 0, 0, 0);
+                break;
+        }
+    }
+
+    private void positionObstacleRect(Rectangle rect, double x, double y, double width, double height) {
+        if (rect == null) {
+            return;
+        }
+        boolean active = width > 0 && height > 0;
+        rect.setVisible(active);
+        rect.setManaged(false);
+        rect.setLayoutX(x);
+        rect.setLayoutY(y);
+        rect.setWidth(Math.max(0, width));
+        rect.setHeight(Math.max(0, height));
+        rect.setTranslateX(0);
+        rect.setTranslateY(0);
     }
 
     private void rebuildAnimator() {
@@ -356,12 +457,6 @@ public class GameScreenController {
         animator.setStopCondition(score::isAGoal);
 
         animator.setOnFinished(() -> {
-            double grassY = getGrassSurfaceY();
-            if (ballSphere != null) {
-                ballSphere.setTranslateY(0);
-                ballSphere.setLayoutY(Math.min(ballSphere.getLayoutY(), grassY));
-            }
-
             double distance = Physics.getTotalDisplacement(this.velocity, this.angle);
             boolean scored = score.isAGoal();
             handleShotFinished(distance);
@@ -372,34 +467,29 @@ public class GameScreenController {
             updateAimLine();
         });
 
-        if (pngObstacle != null) {
+        if (pngObstacle != null && pngObstacle.isVisible()) {
             animator.addObstacle(pngObstacle);
         }
-        if (obsRect1 != null) {
+        if (obsRect1 != null && obsRect1.isVisible()) {
             animator.addObstacle(obsRect1);
         }
-        if (obsRect2 != null) {
+        if (obsRect2 != null && obsRect2.isVisible()) {
             animator.addObstacle(obsRect2);
         }
-        if (obsRect3 != null) {
+        if (obsRect3 != null && obsRect3.isVisible()) {
             animator.addObstacle(obsRect3);
         }
 
         animator.setObstacle(() -> {
-            animator.reset();
-            handleShotFinished(Physics.getTotalDisplacement(this.velocity, this.angle));
+            double distance = Physics.getTotalDisplacement(this.velocity, this.angle);
+            boolean scored = score.isAGoal();
+            handleShotFinished(distance);
+            if (!scored) {
+                animator.reset();
+            }
+            setAimLineVisible(!scored && !levelWon && shotsUsed < maxShots);
+            updateAimLine();
         });
-    }
-
-    private double getGrassSurfaceY() {
-        double ballH = (ballSphere != null && ballSphere.getFitHeight() > 0) ? ballSphere.getFitHeight() : 32.0;
-
-        if (centerStack != null && centerStack.getHeight() > 0) {
-            double grassHeight = centerStack.getHeight() * 0.25;
-            return centerStack.getHeight() - grassHeight - ballH;
-        }
-
-        return (initialBallY > 0) ? initialBallY : (levelHeight - ballH);
     }
 
     @FXML
@@ -408,14 +498,9 @@ public class GameScreenController {
             return;
         }
 
-        System.out.println("SHOOT pressed -> shotsUsed=" + shotsUsed + "/" + maxShots + ", vel=" + velocity + ", angle=" + angle + ", animator=" + animator);
-
         shotsUsed++;
         updateShotsLabel();
         score.resetShot();
-
-        System.out.println("Angle = " + angle);
-        System.out.println("Velocity = " + velocity);
 
         double distance = Physics.getTotalDisplacement(this.velocity, this.angle);
         distanceLabel.setText(String.format("%.2f", distance));
@@ -426,7 +511,10 @@ public class GameScreenController {
         double height = Physics.getMaxHeight(this.velocity, this.angle);
         heightLabel.setText(String.format("%.2f", height));
 
-        animator.start(velocity, angle);
+        if (animator != null) {
+            animator.reset();
+            animator.start(velocity, angle);
+        }
         startButton.setDisable(true);
         setAimLineVisible(false);
     }
@@ -535,6 +623,7 @@ public class GameScreenController {
 
     @FXML
     private void onLoseMenuButtonPressed(ActionEvent event) throws IOException {
+        stopActiveTransitions();
         if (animator != null) {
             animator.stop();
         }
@@ -555,6 +644,7 @@ public class GameScreenController {
 
     @FXML
     private void onBackButtonPressed(ActionEvent event) throws IOException {
+        stopActiveTransitions();
         if (animator != null) {
             animator.stop();
         }
@@ -578,7 +668,9 @@ public class GameScreenController {
         }
 
         score.resetShot();
-        animator.reset();
+        if (animator != null) {
+            animator.reset();
+        }
         layoutPlayfieldEntities();
 
         startButton.setDisable(false);
@@ -635,13 +727,14 @@ public class GameScreenController {
     }
 
     public void movingObstacle(Node obs, double distance, double durationTime) {
-        if (obs != null) {
+        if (obs != null && obs.isVisible()) {
             TranslateTransition tt = new TranslateTransition(Duration.seconds(durationTime), obs);
             tt.setFromY(0);
             tt.setByY(distance);
             tt.setAutoReverse(true);
             tt.setCycleCount(Animation.INDEFINITE);
             tt.play();
+            activeTransitions.add(tt);
         }
     }
 }
