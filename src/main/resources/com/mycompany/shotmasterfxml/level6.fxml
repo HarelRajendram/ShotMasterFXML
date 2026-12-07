@@ -5,10 +5,21 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Rectangle?>
 
 <AnchorPane maxHeight="400.0" maxWidth="903.0" minHeight="400.0" minWidth="600.0" prefHeight="400.0" prefWidth="903.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      
+      <VBox fx:id="splitBgBox" fillWidth="true" mouseTransparent="true" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <children>
+            <ImageView fx:id="topBgImage" fitHeight="270.0" fitWidth="960.0" pickOnBounds="true" preserveRatio="false" VBox.vgrow="ALWAYS">
+               <image>
+                  <Image url="@sunnySky.jpg" />
+               </image>
+            </ImageView>
+            <Rectangle fx:id="bottomGrassRect" fill="#228B22" height="270.0" stroke="WHITE" strokeWidth="2.0" width="960.0" VBox.vgrow="ALWAYS" />
+         </children>
+      </VBox>
       <Label layoutX="632.0" layoutY="168.0" prefHeight="50.0" prefWidth="124.0" text="GOAL" textFill="WHITE">
          <font>
             <Font name="Noteworthy Bold" size="29.0" />
@@ -21,7 +32,7 @@
       </ImageView>
       <ImageView fx:id="soccerNet" fitHeight="180.0" fitWidth="243.0" layoutX="568.0" layoutY="231.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@images-removebg-preview.png" />
+            <Image url="@soccerGoal" />
          </image>
       </ImageView>
    </children>

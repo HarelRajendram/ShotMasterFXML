@@ -186,17 +186,19 @@ public class GameScreenController {
                 javafx.scene.layout.Region subRegion = (javafx.scene.layout.Region) subView;
                 subRegion.setMinSize(0, 0);
                 subRegion.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
-                subRegion.prefWidthProperty().bind(centerStack.widthProperty());
-                subRegion.prefHeightProperty().bind(centerStack.heightProperty());
             }
 
             ImageView topBg = (ImageView) subView.lookup("#topBgImage");
             Rectangle bottomGrass = (Rectangle) subView.lookup("#bottomGrassRect");
 
             if (centerStack != null && topBg != null && bottomGrass != null) {
+                topBg.fitWidthProperty().unbind();
+                topBg.fitHeightProperty().unbind();
                 topBg.fitWidthProperty().bind(centerStack.widthProperty());
                 topBg.fitHeightProperty().bind(centerStack.heightProperty().multiply(0.75));
 
+                bottomGrass.widthProperty().unbind();
+                bottomGrass.heightProperty().unbind();
                 bottomGrass.widthProperty().bind(centerStack.widthProperty());
                 bottomGrass.heightProperty().bind(centerStack.heightProperty().multiply(0.25));
             }
@@ -204,37 +206,28 @@ public class GameScreenController {
             ballSphere = (ImageView) subView.lookup("#ballSphere");
             if (ballSphere != null) {
                 ballSphere.setManaged(false);
+                initialBallX = ballSphere.getLayoutX();
+                initialBallY = ballSphere.getLayoutY();
             }
 
             soccerNet = (ImageView) subView.lookup("#soccerNet");
-            
-            if (centerStack != null && bottomGrass != null) {
-                double topRatio = 0.75;
-                if (ballSphere != null) {
-                    ballSphere.layoutYProperty().bind(centerStack.heightProperty().multiply(topRatio).subtract(ballSphere.getFitHeight() * 0.75));
-                }
-                if (soccerNet != null) {
-                    soccerNet.layoutYProperty().bind(centerStack.heightProperty().multiply(topRatio).subtract(soccerNet.getFitHeight() * 0.85));
-                }
-            }
-            
-            initialBallX = ballSphere.getLayoutX();
-            initialBallY = ballSphere.getLayoutY();
 
-            ballSphere.setEffect(BallAnimator.createShadow());
-            animator = new BallAnimator(ballSphere, initialBallX, initialBallY, levelWidth, levelHeight);
-            animator.setStopCondition(score::isAGoal);
-            
-            animator.setOnFinished(() -> {
-                double distance = Physics.getTotalDisplacement(this.velocity, this.angle);
-                handleShotFinished(distance);
-                animator.reset();
-                if (aimLine != null) {
-                    aimLine.setVisible(true);
-                    updateAimLine();
-                }
-            });
-            
+            if (ballSphere != null) {
+                ballSphere.setEffect(BallAnimator.createShadow());
+                animator = new BallAnimator(ballSphere, initialBallX, initialBallY, levelWidth, levelHeight);
+                animator.setStopCondition(score::isAGoal);
+
+                animator.setOnFinished(() -> {
+                    double distance = Physics.getTotalDisplacement(this.velocity, this.angle);
+                    handleShotFinished(distance);
+                    animator.reset();
+                    if (aimLine != null) {
+                        aimLine.setVisible(true);
+                        updateAimLine();
+                    }
+                });
+            }
+
             if (subView instanceof Pane) {
                 Pane pane = (Pane) subView;
                 aimLine = new Line();
@@ -242,59 +235,57 @@ public class GameScreenController {
                 aimLine.setStroke(Color.web("#38bdf8"));
                 aimLine.setMouseTransparent(true);
                 aimLine.setManaged(false);
-                aimLine.setClip(new Rectangle(0, 0, Math.max(1.0, levelWidth), Math.max(1.0, levelHeight)));
                 pane.getChildren().add(aimLine);
                 updateAimLine();
             }
-            
+
             boolean isLevel12 = fxmlPath != null && fxmlPath.toLowerCase().contains("level12");
             boolean isLevel11 = fxmlPath != null && fxmlPath.toLowerCase().contains("level11");
-            
+
             Node movingObject1 = subView.lookup("#rectObstacle");
             Node movingObject2 = subView.lookup("#rectObstacle1");
             Node movingObject3 = subView.lookup("#rectObstacle2");
             Node movingGoal = subView.lookup("#soccerNet");
-           
-            if(isLevel12) {
-            MusicManager.play("/com/mycompany/shotmasterfxml/FinalBoss.mp3");
-            
-             movingObstacle(movingObject1,-190,3);
-             movingObstacle(movingObject2,-200,3);
-             movingObstacle(movingObject3,-100,2);
-             movingObstacle(movingGoal,-60,6);
-             
-            } else if(isLevel11) {
-             movingObstacle(movingObject1,-100,2.5);
-            MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
+
+            if (isLevel12) {
+                MusicManager.play("/com/mycompany/shotmasterfxml/FinalBoss.mp3");
+                movingObstacle(movingObject1, -190, 3);
+                movingObstacle(movingObject2, -200, 3);
+                movingObstacle(movingObject3, -100, 2);
+                movingObstacle(movingGoal, -60, 6);
+            } else if (isLevel11) {
+                movingObstacle(movingObject1, -100, 2.5);
+                MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
+            } else {
+                MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
             }
-            else {
-            MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
+
+            if (animator != null) {
+                ImageView image = (ImageView) subView.lookup("#pngObstacle");
+                if (image != null) {
+                    animator.addObstacle(image);
+                }
+
+                Rectangle obsRect1 = (Rectangle) subView.lookup("#rectObstacle");
+                Rectangle obsRect2 = (Rectangle) subView.lookup("#rectObstacle1");
+                Rectangle obsRect3 = (Rectangle) subView.lookup("#rectObstacle2");
+
+                if (obsRect1 != null) {
+                    animator.addObstacle(obsRect1);
+                }
+                if (obsRect2 != null) {
+                    animator.addObstacle(obsRect2);
+                }
+                if (obsRect3 != null) {
+                    animator.addObstacle(obsRect3);
+                }
+
+                animator.setObstacle(() -> {
+                    animator.reset();
+                    handleShotFinished(Physics.getTotalDisplacement(this.velocity, this.angle));
+                });
             }
-            
-            ImageView image = (ImageView) subView.lookup("#pngObstacle");
-            if(image != null) {
-                animator.addObstacle(image);
-            }
-            
-            Rectangle obsRect1 = (Rectangle) subView.lookup("#rectObstacle");
-             Rectangle obsRect2 = (Rectangle) subView.lookup("#rectObstacle1");
-             Rectangle obsRect3 = (Rectangle) subView.lookup("#rectObstacle2");
-             
-             if(obsRect1 != null) {
-                 animator.addObstacle(obsRect1);
-             }
-             if(obsRect2 != null) {
-                 animator.addObstacle(obsRect2);
-             }
-             if(obsRect3 != null) {
-                 animator.addObstacle(obsRect3);
-             }
-            
-            animator.setObstacle(() -> {
-                animator.reset();
-                handleShotFinished(Physics.getTotalDisplacement(this.velocity, this.angle));
-            });
-            
+
         } catch (IOException e) {
             System.err.println("Error loading sub-FXML file: " + fxmlPath);
             e.printStackTrace();

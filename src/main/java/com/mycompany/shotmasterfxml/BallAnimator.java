@@ -79,34 +79,47 @@ public class BallAnimator {
                 ball.setLayoutX(screenX);
                 ball.setLayoutY(screenY);
 
-                boolean outOfBounds = screenX >= levelWidth || screenX <= -50
-                        || screenY <= -500 || screenY >= levelHeight + 70;
-
-                if (stopCondition.getAsBoolean() || outOfBounds) {
+                if (stopCondition != null && stopCondition.getAsBoolean()) {
                     finish();
+                    return;
                 }
-                
+
+                double ballW = Math.max(1.0, ball.getBoundsInParent().getWidth());
+                double ballH = Math.max(1.0, ball.getBoundsInParent().getHeight());
+                double maxW = (ball.getScene() != null && ball.getScene().getWidth() > 0)
+                        ? ball.getScene().getWidth() : levelWidth;
+                double maxH = (ball.getScene() != null && ball.getScene().getHeight() > 0)
+                        ? ball.getScene().getHeight() : levelHeight;
+
+                boolean exitedScreen = (screenX + ballW < 0)
+                        || (screenX > maxW)
+                        || (screenY + ballH < 0)
+                        || (screenY > maxH);
+
+                if (exitedScreen) {
+                    stop();
+                    reset();
+                    if (onFinished != null) {
+                        onFinished.run();
+                    }
+                    return;
+                }
+
                 boolean obstacleTouched = false;
-                
                 javafx.geometry.Bounds ballBounds = ball.getBoundsInParent();
-                javafx.geometry.Bounds smallerBounds = new javafx.geometry.BoundingBox(
-                        ballBounds.getMinX() + 8,
-                        ballBounds.getMinY() + 8,
-                        ballBounds.getWidth() -16,
-                        ballBounds.getHeight() - 16
-                );
-                
                 for (Node obs : obstacles) {
-                    if(smallerBounds.intersects(obs.getBoundsInParent())) {
+                    if (obs != null && ballBounds.intersects(obs.getBoundsInParent())) {
                         obstacleTouched = true;
                         break;
                     }
                 }
-                if(obstacleTouched) {
-                   stop();
-                   ball.setEffect(createShadow());
-                   obstaclesHit.run();
-                    
+
+                if (obstacleTouched) {
+                    stop();
+                    ball.setEffect(createShadow());
+                    if (obstaclesHit != null) {
+                        obstaclesHit.run();
+                    }
                 }
             }
         };

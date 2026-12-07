@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane fx:id="mainContainer" prefHeight="500.0" prefWidth="800.0" style="-fx-background-color: #275a34;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.shotmasterfxml.Controllers.GameScreenController">
+<BorderPane fx:id="mainContainer" prefHeight="500.0" prefWidth="800.0" style="-fx-background-color: #FFFFFF;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.shotmasterfxml.Controllers.GameScreenController">
 
     <bottom>
         <AnchorPane prefHeight="100.0" prefWidth="800.0" style="-fx-background-color: white; -fx-background-radius: 12px; -fx-padding: 12px; -fx-border-radius: 12px;" BorderPane.alignment="CENTER">
@@ -66,7 +66,7 @@
     <right>
       <StackPane alignment="TOP_CENTER" BorderPane.alignment="CENTER">
          <children>
-              <VBox fx:id="goalStats" maxHeight="-Infinity" prefHeight="247.0" prefWidth="165.0" spacing="6.0" style="-fx-padding: 10; -fx-background-color: white; -fx-background-radius: 12px; -fx-border-radius: 12px;">
+              <VBox fx:id="goalStats" maxHeight="-Infinity" prefHeight="400" prefWidth="165.0" spacing="6.0" style="-fx-padding: 10; -fx-background-color: white; -fx-background-radius: 12px; -fx-border-radius: 12px;">
                   <children>
                   <HBox prefHeight="-1.0" prefWidth="145.0">
                      <children>

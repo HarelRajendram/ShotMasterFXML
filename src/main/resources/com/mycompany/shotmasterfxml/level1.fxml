@@ -12,18 +12,18 @@
          <children>
             <ImageView fx:id="topBgImage" fitHeight="270.0" fitWidth="960.0" pickOnBounds="true" preserveRatio="false" VBox.vgrow="ALWAYS">
                <image>
-                  <Image url="@wall.jpeg" />
+                  <Image url="@sunnySky.jpg" />
                </image>
             </ImageView>
-            <Rectangle fx:id="bottomGrassRect" fill="#2e7d32" height="270.0" stroke="WHITE" strokeWidth="2.0" width="960.0" VBox.vgrow="ALWAYS" />
+            <Rectangle fx:id="bottomGrassRect" fill="#228B22" height="270.0" stroke="WHITE" strokeWidth="2.0" width="960.0" VBox.vgrow="ALWAYS" />
          </children>
       </VBox>
-      <ImageView fx:id="ballSphere" fitHeight="56.0" fitWidth="60.0" layoutX="110.0" layoutY="225.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="ballSphere" fitHeight="56.0" fitWidth="60.0" layoutX="110.0" layoutY="850" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@soccccer_ball-removebg-preview.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="soccerNet" fitHeight="165.0" fitWidth="190.0" layoutX="690.0" layoutY="125.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="soccerNet" fitHeight="165.0" fitWidth="190.0" layoutX="1000" layoutY="750" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@soccerGoal.png" />
          </image>
