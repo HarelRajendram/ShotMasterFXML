@@ -72,7 +72,7 @@ public class BallAnimator {
                 ball.setLayoutY(screenY);
                 
                 double spinDirection = (vx >= 0) ? 1.0 : -1.0;
-                double degreesPerSecond = 1440;
+                double degreesPerSecond = Math.abs(velocity) * 20.0;
                 ball.setRotate(t * degreesPerSecond * spinDirection);
 
                 if (stopCondition != null && stopCondition.getAsBoolean()) {
