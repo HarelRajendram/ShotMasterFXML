@@ -45,6 +45,7 @@ public class LevelScreenController implements Initializable {
             String starsVisual = "★".repeat(Math.max(0, earned)) + "☆".repeat(Math.max(0, 3 - earned));
             if (earned > 0) {
                 button.setText("Level " + level + "\n" + starsVisual + " (" + earned + "/3)");
+                button.setStyle("-fx-background-color: white; -fx-text-fill: black; -fx-background-radius: 10px;");
             } else {
                 button.setText("Level " + level + "\n☆☆☆");
             }
