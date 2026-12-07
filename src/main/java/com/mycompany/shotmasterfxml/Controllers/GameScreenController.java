@@ -5,17 +5,13 @@ import com.mycompany.shotmasterfxml.BallAnimator;
 import com.mycompany.shotmasterfxml.Game;
 import com.mycompany.shotmasterfxml.LevelConfig;
 import com.mycompany.shotmasterfxml.MusicManager;
+import com.mycompany.shotmasterfxml.ObstacleAnimator;
 import com.mycompany.shotmasterfxml.Physics;
 import com.mycompany.shotmasterfxml.Score;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
-import javafx.animation.Animation;
-import javafx.animation.TranslateTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -31,7 +27,6 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.StrokeLineCap;
-import javafx.util.Duration;
 
 public class GameScreenController {
 
@@ -113,8 +108,14 @@ public class GameScreenController {
     private Rectangle obsRect1;
     private Rectangle obsRect2;
     private Rectangle obsRect3;
+    private Rectangle rotObstacle1;
+    private Rectangle rotObstacle2;
+    private Rectangle gapWallTop1;
+    private Rectangle gapWallBottom1;
+    private Rectangle gapWallTop2;
+    private Rectangle gapWallBottom2;
 
-    private final List<TranslateTransition> activeTransitions = new ArrayList<>();
+    private final ObstacleAnimator obstacleAnimator = new ObstacleAnimator();
 
     private double angle = 0;
     private double velocity = 0;
@@ -169,7 +170,7 @@ public class GameScreenController {
         this.shotsUsed = 0;
         this.levelWon = false;
 
-        stopActiveTransitions();
+        obstacleAnimator.stopAll();
 
         LevelConfig config = Game.getConfig(level);
         this.maxShots = (config != null) ? config.getMaxShots() : 3;
@@ -195,7 +196,7 @@ public class GameScreenController {
 
     public void loadSubScene(String fxmlPath) {
         try {
-            stopActiveTransitions();
+            obstacleAnimator.stopAll();
 
             FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
             Parent subView = loader.load();
@@ -270,6 +271,12 @@ public class GameScreenController {
             obsRect1 = (Rectangle) subView.lookup("#rectObstacle");
             obsRect2 = (Rectangle) subView.lookup("#rectObstacle1");
             obsRect3 = (Rectangle) subView.lookup("#rectObstacle2");
+            rotObstacle1 = (Rectangle) subView.lookup("#rotObstacle1");
+            rotObstacle2 = (Rectangle) subView.lookup("#rotObstacle2");
+            gapWallTop1 = (Rectangle) subView.lookup("#gapWallTop1");
+            gapWallBottom1 = (Rectangle) subView.lookup("#gapWallBottom1");
+            gapWallTop2 = (Rectangle) subView.lookup("#gapWallTop2");
+            gapWallBottom2 = (Rectangle) subView.lookup("#gapWallBottom2");
 
             layoutPlayfieldEntities();
             configureLevelMotion(fxmlPath);
@@ -285,55 +292,52 @@ public class GameScreenController {
 
         if (lowerCasePath.contains("level12")) {
             MusicManager.play("/com/mycompany/shotmasterfxml/FinalBoss.mp3");
-            movingObstacle(obsRect1, -135, 1.9);
-            movingObstacle(obsRect2, -145, 1.7);
-            movingObstacle(obsRect3, -120, 1.5);
-            movingObstacle(soccerNet, -70, 3.2);
-            movingObstacle(goalPlatform, -70, 3.2);
+            obstacleAnimator.moveVertical(gapWallTop1, 24.0, 1.5);
+            obstacleAnimator.moveVertical(gapWallBottom1, -24.0, 1.5);
+            obstacleAnimator.moveVertical(obsRect1, -110.0, 1.3);
+            obstacleAnimator.moveVertical(obsRect2, -120.0, 1.1);
+            obstacleAnimator.rotateObstacle(rotObstacle1, 1.0);
+            obstacleAnimator.rotateObstacle(rotObstacle2, 0.85);
+            obstacleAnimator.moveGoalPlatformCircular(soccerNet, goalPlatform, 42.0, 26.0, 2.3);
         } else if (lowerCasePath.contains("level11")) {
             MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
-            movingObstacle(obsRect1, -110, 2.0);
-            movingObstacle(obsRect2, -100, 2.3);
-            movingObstacle(obsRect3, -95, 1.8);
-            movingObstacle(soccerNet, -45, 3.8);
+            obstacleAnimator.moveVertical(gapWallTop1, 20.0, 1.8);
+            obstacleAnimator.moveVertical(gapWallBottom1, -20.0, 1.8);
+            obstacleAnimator.moveVertical(obsRect1, -95.0, 1.5);
+            obstacleAnimator.moveVertical(obsRect2, -105.0, 1.9);
+            obstacleAnimator.moveGoalPlatformHorizontal(soccerNet, goalPlatform, -75.0, 1.8);
         } else if (lowerCasePath.contains("level10")) {
             MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
-            movingObstacle(obsRect1, -115, 2.2);
-            movingObstacle(obsRect2, -85, 2.6);
+            obstacleAnimator.moveVertical(obsRect1, -95.0, 2.3);
+            obstacleAnimator.moveVertical(obsRect2, -85.0, 1.4);
+            obstacleAnimator.rotateObstacle(rotObstacle1, 1.4);
+            obstacleAnimator.moveGoalPlatformCircular(soccerNet, goalPlatform, 38.0, 22.0, 2.8);
+        } else if (lowerCasePath.contains("level9")) {
+            MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
+            obstacleAnimator.moveVertical(gapWallTop1, 20.0, 1.9);
+            obstacleAnimator.moveVertical(gapWallBottom1, -20.0, 1.9);
+            obstacleAnimator.moveVertical(gapWallTop2, -20.0, 2.3);
+            obstacleAnimator.moveVertical(gapWallBottom2, 20.0, 2.3);
         } else if (lowerCasePath.contains("level8")) {
             MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
-            movingObstacle(obsRect2, -75, 2.5);
+            obstacleAnimator.rotateObstacle(rotObstacle1, 2.2);
+            obstacleAnimator.rotateObstacle(rotObstacle2, 1.6);
+            obstacleAnimator.moveGoalPlatformVertical(soccerNet, goalPlatform, -55.0, 2.2);
+        } else if (lowerCasePath.contains("level7")) {
+            MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
+            obstacleAnimator.moveGoalPlatformCircular(soccerNet, goalPlatform, 35.0, 20.0, 3.4);
         } else if (lowerCasePath.contains("level6")) {
             MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
-            movingObstacle(obsRect1, -80, 2.4);
-            movingObstacle(obsRect2, -80, 2.9);
         } else if (lowerCasePath.contains("level5")) {
             MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
-            movingObstacle(obsRect1, -85, 2.3);
-            movingObstacle(soccerNet, -40, 4.0);
+            obstacleAnimator.rotateObstacle(rotObstacle1, 2.5);
+            obstacleAnimator.moveGoalPlatformHorizontal(soccerNet, goalPlatform, -60.0, 3.0);
         } else if (lowerCasePath.contains("level4")) {
             MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
-            movingObstacle(obsRect1, -70, 2.6);
-        } else if (lowerCasePath.contains("level3")) {
-            MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
-            movingObstacle(soccerNet, -55, 3.6);
+            obstacleAnimator.moveVertical(obsRect1, -85.0, 2.2);
         } else {
             MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
         }
-    }
-
-    private void stopActiveTransitions() {
-        for (TranslateTransition transition : activeTransitions) {
-            if (transition != null) {
-                transition.stop();
-                Node targetNode = transition.getNode();
-                if (targetNode != null) {
-                    targetNode.setTranslateX(0);
-                    targetNode.setTranslateY(0);
-                }
-            }
-        }
-        activeTransitions.clear();
     }
 
     private void layoutPlayfieldEntities() {
@@ -356,61 +360,83 @@ public class GameScreenController {
 
         double ballPositionX = stackWidth * 0.10;
         double ballSurfaceY = grassTopPositionY;
-        double netPositionX = stackWidth * 0.76;
+        double netPositionX = stackWidth * 0.77;
         double netSurfaceY = grassTopPositionY;
 
         double platformHeight = Math.max(12.0, stackHeight * 0.025);
 
         switch (currentLevel) {
+            case 1:
+                ballPositionX = stackWidth * 0.11;
+                ballSurfaceY = grassTopPositionY;
+                netPositionX = stackWidth * 0.75;
+                netSurfaceY = grassTopPositionY;
+                break;
             case 2:
-                netPositionX = stackWidth * 0.78;
-                netSurfaceY = grassTopPositionY - stackHeight * 0.18;
+                ballPositionX = stackWidth * 0.10;
+                ballSurfaceY = grassTopPositionY;
+                netPositionX = stackWidth * 0.77;
+                netSurfaceY = grassTopPositionY;
                 break;
             case 3:
-                ballPositionX = stackWidth * 0.11;
+                ballPositionX = stackWidth * 0.10;
                 ballSurfaceY = grassTopPositionY - stackHeight * 0.22;
-                netPositionX = stackWidth * 0.79;
-                netSurfaceY = grassTopPositionY;
+                netPositionX = stackWidth * 0.78;
+                netSurfaceY = grassTopPositionY - stackHeight * 0.26;
                 break;
             case 4:
                 ballPositionX = stackWidth * 0.10;
-                ballSurfaceY = grassTopPositionY - stackHeight * 0.16;
+                ballSurfaceY = grassTopPositionY;
                 netPositionX = stackWidth * 0.78;
-                netSurfaceY = grassTopPositionY - stackHeight * 0.24;
+                netSurfaceY = grassTopPositionY;
                 break;
             case 5:
                 ballPositionX = stackWidth * 0.10;
                 ballSurfaceY = grassTopPositionY;
-                netPositionX = stackWidth * 0.77;
-                netSurfaceY = grassTopPositionY - stackHeight * 0.20;
+                netPositionX = stackWidth * 0.79;
+                netSurfaceY = grassTopPositionY - stackHeight * 0.24;
                 break;
             case 6:
-                ballPositionX = stackWidth * 0.11;
-                ballSurfaceY = grassTopPositionY - stackHeight * 0.25;
+                ballPositionX = stackWidth * 0.10;
+                ballSurfaceY = grassTopPositionY;
+                netPositionX = stackWidth * 0.79;
+                netSurfaceY = grassTopPositionY;
+                break;
+            case 7:
+                ballPositionX = stackWidth * 0.10;
+                ballSurfaceY = grassTopPositionY;
                 netPositionX = stackWidth * 0.80;
-                netSurfaceY = grassTopPositionY - stackHeight * 0.15;
+                netSurfaceY = grassTopPositionY - stackHeight * 0.26;
                 break;
             case 8:
-                netPositionX = stackWidth * 0.78;
-                netSurfaceY = grassTopPositionY - stackHeight * 0.16;
+                ballPositionX = stackWidth * 0.09;
+                ballSurfaceY = grassTopPositionY - stackHeight * 0.26;
+                netPositionX = stackWidth * 0.80;
+                netSurfaceY = grassTopPositionY - stackHeight * 0.28;
+                break;
+            case 9:
+                ballPositionX = stackWidth * 0.09;
+                ballSurfaceY = grassTopPositionY;
+                netPositionX = stackWidth * 0.81;
+                netSurfaceY = grassTopPositionY;
                 break;
             case 10:
-                ballPositionX = stackWidth * 0.10;
-                ballSurfaceY = grassTopPositionY - stackHeight * 0.14;
-                netPositionX = stackWidth * 0.80;
-                netSurfaceY = grassTopPositionY - stackHeight * 0.18;
+                ballPositionX = stackWidth * 0.09;
+                ballSurfaceY = grassTopPositionY - stackHeight * 0.28;
+                netPositionX = stackWidth * 0.81;
+                netSurfaceY = grassTopPositionY - stackHeight * 0.30;
                 break;
             case 11:
                 ballPositionX = stackWidth * 0.09;
-                ballSurfaceY = grassTopPositionY - stackHeight * 0.20;
-                netPositionX = stackWidth * 0.81;
-                netSurfaceY = grassTopPositionY - stackHeight * 0.12;
+                ballSurfaceY = grassTopPositionY;
+                netPositionX = stackWidth * 0.82;
+                netSurfaceY = grassTopPositionY - stackHeight * 0.25;
                 break;
             case 12:
-                ballPositionX = stackWidth * 0.09;
-                ballSurfaceY = grassTopPositionY - stackHeight * 0.22;
+                ballPositionX = stackWidth * 0.08;
+                ballSurfaceY = grassTopPositionY - stackHeight * 0.30;
                 netPositionX = stackWidth * 0.82;
-                netSurfaceY = grassTopPositionY - stackHeight * 0.20;
+                netSurfaceY = grassTopPositionY - stackHeight * 0.32;
                 break;
             default:
                 break;
@@ -420,8 +446,9 @@ public class GameScreenController {
             boolean showBallPlatform = (ballSurfaceY < grassTopPositionY - 1.0);
             ballPlatform.setVisible(showBallPlatform);
             ballPlatform.setManaged(false);
-            ballPlatform.setTranslateX(0);
-            ballPlatform.setTranslateY(0);
+            ballPlatform.setTranslateX(0.0);
+            ballPlatform.setTranslateY(0.0);
+            ballPlatform.setRotate(0.0);
             if (showBallPlatform) {
                 double platformWidth = Math.max(70.0, ballSizePixels * 2.1);
                 ballPlatform.setWidth(platformWidth);
@@ -435,10 +462,11 @@ public class GameScreenController {
             boolean showGoalPlatform = (netSurfaceY < grassTopPositionY - 1.0);
             goalPlatform.setVisible(showGoalPlatform);
             goalPlatform.setManaged(false);
-            goalPlatform.setTranslateX(0);
-            goalPlatform.setTranslateY(0);
+            goalPlatform.setTranslateX(0.0);
+            goalPlatform.setTranslateY(0.0);
+            goalPlatform.setRotate(0.0);
             if (showGoalPlatform) {
-                double platformWidth = Math.max(95.0, netWidthPixels * 1.15);
+                double platformWidth = Math.max(104.0, netWidthPixels * 1.25);
                 goalPlatform.setWidth(platformWidth);
                 goalPlatform.setHeight(platformHeight);
                 goalPlatform.setLayoutX(netPositionX + (netWidthPixels - platformWidth) / 2.0);
@@ -457,8 +485,8 @@ public class GameScreenController {
             if (!shotInProgress && !levelWon && shotsUsed == 0) {
                 ballSphere.setLayoutX(ballPositionX);
                 ballSphere.setLayoutY(ballPositionY);
-                ballSphere.setTranslateX(0);
-                ballSphere.setTranslateY(0);
+                ballSphere.setTranslateX(0.0);
+                ballSphere.setTranslateY(0.0);
             }
         }
 
@@ -469,11 +497,12 @@ public class GameScreenController {
             double netPositionY = netSurfaceY - netHeightPixels;
             soccerNet.setLayoutX(netPositionX);
             soccerNet.setLayoutY(netPositionY);
-            soccerNet.setTranslateX(0);
-            soccerNet.setTranslateY(0);
+            soccerNet.setTranslateX(0.0);
+            soccerNet.setTranslateY(0.0);
+            soccerNet.setRotate(0.0);
         }
 
-        layoutObstacles(stackWidth, stackHeight, grassTopPositionY);
+        layoutObstacles(stackWidth, stackHeight, grassTopPositionY, ballSizePixels);
 
         levelWidth = stackWidth;
         levelHeight = stackHeight;
@@ -484,75 +513,94 @@ public class GameScreenController {
         updateAimLine();
     }
 
-    private void layoutObstacles(double stackWidth, double stackHeight, double grassTopPositionY) {
+    private void layoutObstacles(double stackWidth, double stackHeight, double grassTopPositionY, double ballSizePixels) {
+        double gapOpeningHeight = Math.max(ballSizePixels * 2.6, stackHeight * 0.15);
+        double wallThickness = Math.max(18.0, stackWidth * 0.022);
+
         if (pngObstacle != null) {
-            boolean showWall = (currentLevel == 9);
+            boolean showWall = (currentLevel == 7);
             pngObstacle.setVisible(showWall);
             pngObstacle.setManaged(false);
             if (showWall) {
-                double wallWidth = Math.max(22.0, stackWidth * 0.032);
-                double wallHeight = Math.max(85.0, grassTopPositionY * 0.42);
+                double wallWidth = Math.max(26.0, stackWidth * 0.034);
+                double wallHeight = Math.max(120.0, grassTopPositionY * 0.56);
                 pngObstacle.setFitWidth(wallWidth);
                 pngObstacle.setFitHeight(wallHeight);
-                pngObstacle.setLayoutX(stackWidth * 0.48);
+                pngObstacle.setLayoutX(stackWidth * 0.42);
                 pngObstacle.setLayoutY(grassTopPositionY - wallHeight);
-                pngObstacle.setTranslateX(0);
-                pngObstacle.setTranslateY(0);
+                pngObstacle.setTranslateX(0.0);
+                pngObstacle.setTranslateY(0.0);
             }
         }
 
+        positionObstacleRect(obsRect1, 0, 0, 0, 0);
+        positionObstacleRect(obsRect2, 0, 0, 0, 0);
+        positionObstacleRect(obsRect3, 0, 0, 0, 0);
+        positionObstacleRect(rotObstacle1, 0, 0, 0, 0);
+        positionObstacleRect(rotObstacle2, 0, 0, 0, 0);
+        positionObstacleRect(gapWallTop1, 0, 0, 0, 0);
+        positionObstacleRect(gapWallBottom1, 0, 0, 0, 0);
+        positionObstacleRect(gapWallTop2, 0, 0, 0, 0);
+        positionObstacleRect(gapWallBottom2, 0, 0, 0, 0);
+
         switch (currentLevel) {
+            case 2:
+                positionObstacleRect(obsRect1, stackWidth * 0.44, grassTopPositionY - stackHeight * 0.24, wallThickness, stackHeight * 0.24);
+                break;
             case 4:
-                positionObstacleRect(obsRect1, stackWidth * 0.48, grassTopPositionY - stackHeight * 0.24, Math.max(15.0, stackWidth * 0.017), stackHeight * 0.24);
-                positionObstacleRect(obsRect2, 0, 0, 0, 0);
-                positionObstacleRect(obsRect3, 0, 0, 0, 0);
+                positionObstacleRect(obsRect1, stackWidth * 0.42, grassTopPositionY - stackHeight * 0.26, wallThickness, stackHeight * 0.26);
                 break;
             case 5:
-                positionObstacleRect(obsRect1, stackWidth * 0.45, grassTopPositionY - stackHeight * 0.25, Math.max(15.0, stackWidth * 0.017), stackHeight * 0.25);
-                positionObstacleRect(obsRect2, 0, 0, 0, 0);
-                positionObstacleRect(obsRect3, 0, 0, 0, 0);
+                positionObstacleRect(rotObstacle1, stackWidth * 0.45, grassTopPositionY - stackHeight * 0.36, wallThickness * 0.9, stackHeight * 0.20);
                 break;
             case 6:
-                positionObstacleRect(obsRect1, stackWidth * 0.41, grassTopPositionY - stackHeight * 0.22, Math.max(15.0, stackWidth * 0.017), stackHeight * 0.22);
-                positionObstacleRect(obsRect2, stackWidth * 0.59, grassTopPositionY - stackHeight * 0.26, Math.max(15.0, stackWidth * 0.017), stackHeight * 0.26);
-                positionObstacleRect(obsRect3, 0, 0, 0, 0);
-                break;
-            case 7:
-                positionObstacleRect(obsRect1, stackWidth * 0.46, grassTopPositionY - stackHeight * 0.26, Math.max(15.0, stackWidth * 0.017), stackHeight * 0.26);
-                positionObstacleRect(obsRect2, 0, 0, 0, 0);
-                positionObstacleRect(obsRect3, 0, 0, 0, 0);
+                configureFlappyGapWall(gapWallTop1, gapWallBottom1, stackWidth * 0.38, grassTopPositionY, grassTopPositionY * 0.44, gapOpeningHeight * 1.1, wallThickness);
                 break;
             case 8:
-                positionObstacleRect(obsRect1, stackWidth * 0.39, grassTopPositionY - stackHeight * 0.22, Math.max(15.0, stackWidth * 0.017), stackHeight * 0.22);
-                positionObstacleRect(obsRect2, stackWidth * 0.58, grassTopPositionY - stackHeight * 0.28, Math.max(15.0, stackWidth * 0.017), stackHeight * 0.28);
-                positionObstacleRect(obsRect3, 0, 0, 0, 0);
+                positionObstacleRect(rotObstacle1, stackWidth * 0.36, grassTopPositionY - stackHeight * 0.44, wallThickness * 0.9, stackHeight * 0.19);
+                positionObstacleRect(rotObstacle2, stackWidth * 0.58, grassTopPositionY - stackHeight * 0.48, wallThickness * 0.9, stackHeight * 0.20);
                 break;
             case 9:
-                positionObstacleRect(obsRect1, stackWidth * 0.37, grassTopPositionY - stackHeight * 0.26, Math.max(16.0, stackWidth * 0.018), stackHeight * 0.26);
-                positionObstacleRect(obsRect2, stackWidth * 0.62, grassTopPositionY - stackHeight * 0.22, Math.max(16.0, stackWidth * 0.018), stackHeight * 0.22);
-                positionObstacleRect(obsRect3, 0, 0, 0, 0);
+                configureFlappyGapWall(gapWallTop1, gapWallBottom1, stackWidth * 0.29, grassTopPositionY, grassTopPositionY * 0.40, gapOpeningHeight, wallThickness);
+                configureFlappyGapWall(gapWallTop2, gapWallBottom2, stackWidth * 0.55, grassTopPositionY, grassTopPositionY * 0.56, gapOpeningHeight, wallThickness);
                 break;
             case 10:
-                positionObstacleRect(obsRect1, stackWidth * 0.44, grassTopPositionY - stackHeight * 0.26, Math.max(16.0, stackWidth * 0.018), stackHeight * 0.26);
-                positionObstacleRect(obsRect2, stackWidth * 0.62, grassTopPositionY - stackHeight * 0.22, Math.max(16.0, stackWidth * 0.018), stackHeight * 0.22);
-                positionObstacleRect(obsRect3, 0, 0, 0, 0);
+                positionObstacleRect(obsRect1, stackWidth * 0.28, grassTopPositionY - stackHeight * 0.46, wallThickness, stackHeight * 0.24);
+                positionObstacleRect(obsRect2, stackWidth * 0.47, grassTopPositionY - stackHeight * 0.50, wallThickness, stackHeight * 0.25);
+                positionObstacleRect(rotObstacle1, stackWidth * 0.64, grassTopPositionY - stackHeight * 0.44, wallThickness * 0.9, stackHeight * 0.19);
                 break;
             case 11:
-                positionObstacleRect(obsRect1, stackWidth * 0.36, grassTopPositionY - stackHeight * 0.25, Math.max(16.0, stackWidth * 0.018), stackHeight * 0.25);
-                positionObstacleRect(obsRect2, stackWidth * 0.52, grassTopPositionY - stackHeight * 0.24, Math.max(16.0, stackWidth * 0.018), stackHeight * 0.24);
-                positionObstacleRect(obsRect3, stackWidth * 0.68, grassTopPositionY - stackHeight * 0.22, Math.max(16.0, stackWidth * 0.018), stackHeight * 0.22);
+                configureFlappyGapWall(gapWallTop1, gapWallBottom1, stackWidth * 0.26, grassTopPositionY, grassTopPositionY * 0.44, gapOpeningHeight * 0.95, wallThickness);
+                positionObstacleRect(obsRect1, stackWidth * 0.48, grassTopPositionY - stackHeight * 0.36, wallThickness, stackHeight * 0.24);
+                positionObstacleRect(obsRect2, stackWidth * 0.65, grassTopPositionY - stackHeight * 0.40, wallThickness, stackHeight * 0.24);
                 break;
             case 12:
-                positionObstacleRect(obsRect1, stackWidth * 0.35, grassTopPositionY - stackHeight * 0.28, Math.max(16.0, stackWidth * 0.020), stackHeight * 0.28);
-                positionObstacleRect(obsRect2, stackWidth * 0.51, grassTopPositionY - stackHeight * 0.30, Math.max(16.0, stackWidth * 0.020), stackHeight * 0.30);
-                positionObstacleRect(obsRect3, stackWidth * 0.67, grassTopPositionY - stackHeight * 0.26, Math.max(16.0, stackWidth * 0.020), stackHeight * 0.26);
+                configureFlappyGapWall(gapWallTop1, gapWallBottom1, stackWidth * 0.24, grassTopPositionY, grassTopPositionY * 0.38, gapOpeningHeight * 0.92, wallThickness);
+                positionObstacleRect(obsRect1, stackWidth * 0.42, grassTopPositionY - stackHeight * 0.50, wallThickness, stackHeight * 0.25);
+                positionObstacleRect(rotObstacle1, stackWidth * 0.52, grassTopPositionY - stackHeight * 0.52, wallThickness * 0.95, stackHeight * 0.20);
+                positionObstacleRect(obsRect2, stackWidth * 0.61, grassTopPositionY - stackHeight * 0.48, wallThickness, stackHeight * 0.24);
+                positionObstacleRect(rotObstacle2, stackWidth * 0.70, grassTopPositionY - stackHeight * 0.46, wallThickness * 0.95, stackHeight * 0.20);
                 break;
             default:
-                positionObstacleRect(obsRect1, 0, 0, 0, 0);
-                positionObstacleRect(obsRect2, 0, 0, 0, 0);
-                positionObstacleRect(obsRect3, 0, 0, 0, 0);
                 break;
         }
+    }
+
+    private void configureFlappyGapWall(
+            Rectangle topWall,
+            Rectangle bottomWall,
+            double wallX,
+            double grassTopPositionY,
+            double gapCenterY,
+            double gapHeight,
+            double wallWidth) {
+        double halfGap = gapHeight / 2.0;
+        double topBottomY = Math.max(24.0, gapCenterY - halfGap);
+        double bottomTopY = Math.min(grassTopPositionY - 24.0, gapCenterY + halfGap);
+        double bottomHeight = Math.max(24.0, grassTopPositionY - bottomTopY);
+
+        positionObstacleRect(topWall, wallX, 0.0, wallWidth, topBottomY);
+        positionObstacleRect(bottomWall, wallX, bottomTopY, wallWidth, bottomHeight);
     }
 
     private void positionObstacleRect(Rectangle obstacleRectangle, double positionX, double positionY, double width, double height) {
@@ -566,8 +614,9 @@ public class GameScreenController {
         obstacleRectangle.setLayoutY(positionY);
         obstacleRectangle.setWidth(Math.max(0, width));
         obstacleRectangle.setHeight(Math.max(0, height));
-        obstacleRectangle.setTranslateX(0);
-        obstacleRectangle.setTranslateY(0);
+        obstacleRectangle.setTranslateX(0.0);
+        obstacleRectangle.setTranslateY(0.0);
+        obstacleRectangle.setRotate(0.0);
     }
 
     private void rebuildAnimator() {
@@ -604,6 +653,24 @@ public class GameScreenController {
         }
         if (obsRect3 != null && obsRect3.isVisible()) {
             animator.addObstacle(obsRect3);
+        }
+        if (rotObstacle1 != null && rotObstacle1.isVisible()) {
+            animator.addObstacle(rotObstacle1);
+        }
+        if (rotObstacle2 != null && rotObstacle2.isVisible()) {
+            animator.addObstacle(rotObstacle2);
+        }
+        if (gapWallTop1 != null && gapWallTop1.isVisible()) {
+            animator.addObstacle(gapWallTop1);
+        }
+        if (gapWallBottom1 != null && gapWallBottom1.isVisible()) {
+            animator.addObstacle(gapWallBottom1);
+        }
+        if (gapWallTop2 != null && gapWallTop2.isVisible()) {
+            animator.addObstacle(gapWallTop2);
+        }
+        if (gapWallBottom2 != null && gapWallBottom2.isVisible()) {
+            animator.addObstacle(gapWallBottom2);
         }
 
         animator.setObstacle(() -> {
@@ -749,7 +816,7 @@ public class GameScreenController {
 
     @FXML
     private void onLoseMenuButtonPressed(ActionEvent event) throws IOException {
-        stopActiveTransitions();
+        obstacleAnimator.stopAll();
         if (animator != null) {
             animator.stop();
         }
@@ -770,7 +837,7 @@ public class GameScreenController {
 
     @FXML
     private void onBackButtonPressed(ActionEvent event) throws IOException {
-        stopActiveTransitions();
+        obstacleAnimator.stopAll();
         if (animator != null) {
             animator.stop();
         }
@@ -850,17 +917,5 @@ public class GameScreenController {
         aimLine.setStartY(centerY);
         aimLine.setEndX(centerX + displacementX * METERS_TO_PIXELS);
         aimLine.setEndY(centerY - displacementY * METERS_TO_PIXELS);
-    }
-
-    public void movingObstacle(Node obstacle, double distance, double durationSeconds) {
-        if (obstacle != null && obstacle.isVisible()) {
-            TranslateTransition transition = new TranslateTransition(Duration.seconds(durationSeconds), obstacle);
-            transition.setFromY(0);
-            transition.setByY(distance);
-            transition.setAutoReverse(true);
-            transition.setCycleCount(Animation.INDEFINITE);
-            transition.play();
-            activeTransitions.add(transition);
-        }
     }
 }

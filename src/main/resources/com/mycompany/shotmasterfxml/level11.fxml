@@ -12,26 +12,26 @@
          <children>
             <ImageView fx:id="topBgImage" fitHeight="270.0" fitWidth="1140.0" pickOnBounds="true" preserveRatio="false" VBox.vgrow="ALWAYS">
                <image>
-                  <Image url="@cityBg.jpg" />
+                  <Image url="@sunnySky.jpg" />
                </image>
             </ImageView>
             <Rectangle fx:id="bottomGrassRect" fill="#228B22" height="270.0" stroke="WHITE" strokeWidth="2.0" width="1140.0" VBox.vgrow="ALWAYS" />
          </children>
       </VBox>
-      <Rectangle fx:id="ballPlatform" arcHeight="6.0" arcWidth="6.0" fill="#5D4037" height="14.0" layoutX="88.0" layoutY="297.0" stroke="BLACK" strokeType="INSIDE" width="90.0" />
-      <Rectangle fx:id="goalPlatform" arcHeight="6.0" arcWidth="6.0" fill="#5D4037" height="14.0" layoutX="907.0" layoutY="340.0" stroke="BLACK" strokeType="INSIDE" width="145.0" />
-      <ImageView fx:id="ballSphere" fitHeight="56.0" fitWidth="60.0" layoutX="103.0" layoutY="241.0" pickOnBounds="true" preserveRatio="true">
+      <Rectangle fx:id="goalPlatform" arcHeight="6.0" arcWidth="6.0" fill="#5D4037" height="14.0" layoutX="927.0" layoutY="270.0" stroke="BLACK" strokeType="INSIDE" width="150.0" />
+      <ImageView fx:id="ballSphere" fitHeight="56.0" fitWidth="60.0" layoutX="103.0" layoutY="349.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@soccccer_ball-removebg-preview.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="soccerNet" fitHeight="151.0" fitWidth="128.0" layoutX="923.0" layoutY="189.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="soccerNet" fitHeight="151.0" fitWidth="128.0" layoutX="935.0" layoutY="119.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@soccerGoal.png" />
          </image>
       </ImageView>
-      <Rectangle fx:id="rectObstacle" arcHeight="6.0" arcWidth="6.0" fill="DODGERBLUE" height="135.0" layoutX="410.0" layoutY="270.0" stroke="BLACK" strokeType="INSIDE" width="21.0" />
-      <Rectangle fx:id="rectObstacle1" arcHeight="6.0" arcWidth="6.0" fill="DODGERBLUE" height="130.0" layoutX="593.0" layoutY="275.0" stroke="BLACK" strokeType="INSIDE" width="21.0" />
-      <Rectangle fx:id="rectObstacle2" arcHeight="6.0" arcWidth="6.0" fill="DODGERBLUE" height="119.0" layoutX="775.0" layoutY="286.0" stroke="BLACK" strokeType="INSIDE" width="21.0" />
+      <Rectangle fx:id="gapWallTop1" arcHeight="6.0" arcWidth="6.0" fill="#606F7C" height="139.0" layoutX="296.0" layoutY="0.0" stroke="BLACK" strokeType="INSIDE" width="26.0" />
+      <Rectangle fx:id="gapWallBottom1" arcHeight="6.0" arcWidth="6.0" fill="#606F7C" height="187.0" layoutX="296.0" layoutY="218.0" stroke="BLACK" strokeType="INSIDE" width="26.0" />
+      <Rectangle fx:id="rectObstacle" arcHeight="6.0" arcWidth="6.0" fill="DODGERBLUE" height="130.0" layoutX="547.0" layoutY="211.0" stroke="BLACK" strokeType="INSIDE" width="26.0" />
+      <Rectangle fx:id="rectObstacle1" arcHeight="6.0" arcWidth="6.0" fill="DODGERBLUE" height="130.0" layoutX="741.0" layoutY="189.0" stroke="BLACK" strokeType="INSIDE" width="26.0" />
    </children>
 </AnchorPane>

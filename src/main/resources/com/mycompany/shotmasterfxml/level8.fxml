@@ -18,18 +18,19 @@
             <Rectangle fx:id="bottomGrassRect" fill="#228B22" height="310.0" stroke="WHITE" strokeWidth="2.0" width="1120.0" VBox.vgrow="ALWAYS" />
          </children>
       </VBox>
-      <Rectangle fx:id="goalPlatform" arcHeight="6.0" arcWidth="6.0" fill="#5D4037" height="15.0" layoutX="856.0" layoutY="366.0" stroke="BLACK" strokeType="INSIDE" width="145.0" />
-      <ImageView fx:id="ballSphere" fitHeight="56.0" fitWidth="60.0" layoutX="112.0" layoutY="409.0" pickOnBounds="true" preserveRatio="true">
+      <Rectangle fx:id="ballPlatform" arcHeight="6.0" arcWidth="6.0" fill="#5D4037" height="15.0" layoutX="86.0" layoutY="304.0" stroke="BLACK" strokeType="INSIDE" width="90.0" />
+      <Rectangle fx:id="goalPlatform" arcHeight="6.0" arcWidth="6.0" fill="#5D4037" height="15.0" layoutX="889.0" layoutY="291.0" stroke="BLACK" strokeType="INSIDE" width="150.0" />
+      <ImageView fx:id="ballSphere" fitHeight="56.0" fitWidth="60.0" layoutX="101.0" layoutY="248.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@soccccer_ball-removebg-preview.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="soccerNet" fitHeight="151.0" fitWidth="128.0" layoutX="873.0" layoutY="215.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="soccerNet" fitHeight="151.0" fitWidth="128.0" layoutX="896.0" layoutY="140.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@soccerGoal.png" />
          </image>
       </ImageView>
-      <Rectangle fx:id="rectObstacle" arcHeight="6.0" arcWidth="6.0" fill="#606F7C" height="136.0" layoutX="437.0" layoutY="329.0" stroke="BLACK" strokeType="INSIDE" width="19.0" />
-      <Rectangle fx:id="rectObstacle1" arcHeight="6.0" arcWidth="6.0" fill="DODGERBLUE" height="173.0" layoutX="650.0" layoutY="292.0" stroke="BLACK" strokeType="INSIDE" width="19.0" />
+      <Rectangle fx:id="rotObstacle1" arcHeight="6.0" arcWidth="6.0" fill="DODGERBLUE" height="118.0" layoutX="403.0" layoutY="192.0" stroke="BLACK" strokeType="INSIDE" width="22.0" />
+      <Rectangle fx:id="rotObstacle2" arcHeight="6.0" arcWidth="6.0" fill="DODGERBLUE" height="124.0" layoutX="650.0" layoutY="167.0" stroke="BLACK" strokeType="INSIDE" width="22.0" />
    </children>
 </AnchorPane>
