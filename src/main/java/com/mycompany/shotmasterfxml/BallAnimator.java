@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.function.BooleanSupplier;
 import javafx.animation.AnimationTimer;
 import javafx.scene.Node;
-import javafx.scene.effect.DropShadow;
 import javafx.scene.effect.MotionBlur;
 import javafx.scene.image.ImageView;
 
@@ -21,8 +20,8 @@ public class BallAnimator {
     private BooleanSupplier stopCondition = () -> false;
     private Runnable onFinished = () -> {};
     private AnimationTimer timer;
-    
-    private final List<Node> obstacles = new ArrayList();
+
+    private final List<Node> obstacles = new ArrayList<>();
     private Runnable obstaclesHit = () -> {};
 
     public BallAnimator(ImageView ball, double startX, double startY,
@@ -33,12 +32,14 @@ public class BallAnimator {
         this.levelWidth = levelWidth;
         this.levelHeight = levelHeight;
     }
-    
-    public void setStopCondition(BooleanSupplier condition) { 
-        this.stopCondition = condition; }
 
-    public void setOnFinished(Runnable callback) { 
-        this.onFinished = callback; }
+    public void setStopCondition(BooleanSupplier condition) {
+        this.stopCondition = condition;
+    }
+
+    public void setOnFinished(Runnable callback) {
+        this.onFinished = callback;
+    }
 
     public void start(double velocity, double angleDegrees) {
         stop();
@@ -64,18 +65,28 @@ public class BallAnimator {
 
                 double x = vx * t;
                 double y = vy * t - 0.5 * GRAVITY * t * t;
+                double currentVy = vy - GRAVITY * t;
 
                 double screenX = startX + x * METERS_TO_PIXELS;
                 double screenY = startY - y * METERS_TO_PIXELS;
 
+                if (t > 0.05 && currentVy < 0 && screenY >= startY) {
+                    ball.setLayoutX(screenX);
+                    ball.setLayoutY(startY);
+                    ball.setEffect(null);
+                    finish();
+                    return;
+                }
+
                 ball.setLayoutX(screenX);
                 ball.setLayoutY(screenY);
-                
+
                 double spinDirection = (vx >= 0) ? 1.0 : -1.0;
                 double degreesPerSecond = Math.abs(velocity) * 20.0;
                 ball.setRotate(t * degreesPerSecond * spinDirection);
 
                 if (stopCondition != null && stopCondition.getAsBoolean()) {
+                    ball.setEffect(null);
                     finish();
                     return;
                 }
@@ -93,6 +104,7 @@ public class BallAnimator {
                         || (screenY > maxH);
 
                 if (exitedScreen) {
+                    ball.setEffect(null);
                     stop();
                     reset();
                     if (onFinished != null) {
@@ -111,6 +123,7 @@ public class BallAnimator {
                 }
 
                 if (obstacleTouched) {
+                    ball.setEffect(null);
                     stop();
                     if (obstaclesHit != null) {
                         obstaclesHit.run();
@@ -133,17 +146,20 @@ public class BallAnimator {
         ball.setLayoutX(startX);
         ball.setLayoutY(startY);
         ball.setRotate(0);
+        ball.setEffect(null);
     }
 
     private void finish() {
         stop();
         onFinished.run();
     }
+
     public void addObstacle(Node obstacle) {
         if (obstacles != null && !obstacles.contains(obstacle)) {
-        obstacles.add(obstacle);
+            obstacles.add(obstacle);
         }
     }
+
     public void setObstacle(Runnable callback) {
         this.obstaclesHit = callback;
     }
