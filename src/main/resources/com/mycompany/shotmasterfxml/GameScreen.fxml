@@ -11,169 +11,168 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane fx:id="mainContainer" prefHeight="500.0" prefWidth="800.0" style="-fx-background-color: #FFFFFF;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.shotmasterfxml.Controllers.GameScreenController">
+<BorderPane fx:id="mainContainer" prefHeight="500.0" prefWidth="800.0" style="-fx-background-color: #0f172a;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.shotmasterfxml.Controllers.GameScreenController">
 
     <bottom>
-        <AnchorPane prefHeight="100.0" prefWidth="800.0" style="-fx-background-color: white; -fx-background-radius: 12px; -fx-padding: 12px; -fx-border-radius: 12px;" BorderPane.alignment="CENTER">
+        <AnchorPane prefHeight="100.0" prefWidth="800.0" style="-fx-background-color: #0f172a; -fx-border-color: #1e293b transparent transparent transparent; -fx-border-width: 1.5 0 0 0; -fx-padding: 12px;" BorderPane.alignment="CENTER">
             <children>
-                <Label layoutX="26.0" layoutY="21.0" style="-fx-background-color: white;" text="Angle :" />
-                <Slider fx:id="angleSlider" layoutX="70.0" layoutY="21.0" max="90.0" prefHeight="16.0" prefWidth="200.0" style="-fx-background-color: #1a1e24; -fx-background-radius: 5px; -fx-padding: 0;" />
-                <TextField fx:id="angleTextField" layoutX="280.0" layoutY="17.0" prefHeight="26.0" prefWidth="60.0" />
+                <Label layoutX="26.0" layoutY="21.0" style="-fx-text-fill: #cbd5e1; -fx-font-weight: bold;" text="Angle :" />
+                <Slider fx:id="angleSlider" layoutX="74.0" layoutY="22.0" max="90.0" prefHeight="16.0" prefWidth="200.0" />
+                <TextField fx:id="angleTextField" layoutX="284.0" layoutY="17.0" prefHeight="26.0" prefWidth="64.0" style="-fx-background-color: #1e293b; -fx-text-fill: #f8fafc; -fx-border-color: #334155; -fx-border-radius: 6px; -fx-background-radius: 6px; -fx-alignment: CENTER;" />
 
-                <Label layoutX="14.0" layoutY="61.0" text="Velocity :" />
-                <Slider fx:id="velocitySlider" layoutX="70.0" layoutY="61.0" max="50.0" prefHeight="16.0" prefWidth="200.0" style="-fx-background-color: #1a1e24; -fx-background-radius: 5px; -fx-padding: 0;" />
-                <TextField fx:id="velocityTextField" layoutX="280.0" layoutY="56.0" prefHeight="26.0" prefWidth="60.0" />
+                <Label layoutX="14.0" layoutY="61.0" style="-fx-text-fill: #cbd5e1; -fx-font-weight: bold;" text="Velocity :" />
+                <Slider fx:id="velocitySlider" layoutX="74.0" layoutY="62.0" max="50.0" prefHeight="16.0" prefWidth="200.0" />
+                <TextField fx:id="velocityTextField" layoutX="284.0" layoutY="56.0" prefHeight="26.0" prefWidth="64.0" style="-fx-background-color: #1e293b; -fx-text-fill: #f8fafc; -fx-border-color: #334155; -fx-border-radius: 6px; -fx-background-radius: 6px; -fx-alignment: CENTER;" />
 
-               <Button fx:id="startButton" layoutX="603.0" layoutY="20.0" mnemonicParsing="false" onAction="#onStartButtonPressed" prefHeight="50.0" prefWidth="108.0" style="-fx-background-color: #1e90ff; -fx-text-fill: white; -fx-background-radius: 10px;" text="SHOOT">
-                <font>
-                    <Font name="Noteworthy Bold" size="19.0" />
-                </font>
-            </Button>
-                <Button fx:id="backButton" layoutX="498.0" layoutY="30.0" mnemonicParsing="false" onAction="#onBackButtonPressed" prefHeight="30.0" prefWidth="55.0" style="-fx-background-color: grey; -fx-text-fill: white; -fx-background-radius: 5px;" text="BACK" />
-            <Button fx:id="resetButton" layoutX="413.0" layoutY="30.0" mnemonicParsing="false" onAction="#onResetButtonPressed" prefHeight="30.0" prefWidth="55.0" style="-fx-background-color: #ffbb00; -fx-background-radius: 5px;" text="Reset" textFill="#1e293b" />
+                <Button fx:id="startButton" layoutX="603.0" layoutY="20.0" mnemonicParsing="false" onAction="#onStartButtonPressed" prefHeight="50.0" prefWidth="112.0" style="-fx-background-color: linear-gradient(to bottom, #38bdf8, #0284c7); -fx-text-fill: white; -fx-background-radius: 10px; -fx-cursor: hand;" text="SHOOT">
+                    <font>
+                        <Font name="Noteworthy Bold" size="19.0" />
+                    </font>
+                </Button>
+                <Button fx:id="backButton" layoutX="498.0" layoutY="30.0" mnemonicParsing="false" onAction="#onBackButtonPressed" prefHeight="30.0" prefWidth="65.0" style="-fx-background-color: #1e293b; -fx-text-fill: #e2e8f0; -fx-border-color: #475569; -fx-border-radius: 6px; -fx-background-radius: 6px; -fx-font-weight: bold; -fx-cursor: hand;" text="BACK" />
+                <Button fx:id="resetButton" layoutX="413.0" layoutY="30.0" mnemonicParsing="false" onAction="#onResetButtonPressed" prefHeight="30.0" prefWidth="65.0" style="-fx-background-color: #f59e0b; -fx-text-fill: #0f172a; -fx-background-radius: 6px; -fx-font-weight: bold; -fx-cursor: hand;" text="Reset" />
             </children>
         </AnchorPane>
     </bottom>
-    
+
     <center>
-        <VBox fx:id="winOverlay" alignment="CENTER" maxHeight="320.0" maxWidth="480.0" spacing="16.0" style="-fx-background-color: #20B2AA; -fx-background-radius: 14px; -fx-padding: 20px;" visible="false" managed="false" BorderPane.alignment="CENTER">
+        <StackPane>
             <children>
-                <Label fx:id="winTitleLabel" text="Level Complete!" textFill="WHITE">
+                <Label fx:id="victoryLabel" text="" visible="false" textFill="WHITE">
                     <font>
-                        <Font name="System Bold" size="30" />
+                        <Font name="System Bold" size="26" />
                     </font>
                 </Label>
-                <Label fx:id="winStarsLabel" text="Stars: 3 ★" textFill="#fbbf24">
-                    <font>
-                        <Font name="System Bold" size="25" />
-                    </font>
-                </Label>
-                <Label fx:id="winSummaryLabel" text="" textFill="#e2e8f0" wrapText="true">
-                    <font>
-                        <Font size="20" />
-                    </font>
-                </Label>
-                <HBox alignment="CENTER" spacing="14.0">
+                <VBox fx:id="winOverlay" alignment="CENTER" managed="false" spacing="14.0" style="-fx-background-color: rgba(15, 23, 42, 0.88); -fx-padding: 28;" visible="false">
                     <children>
-                        <Button fx:id="restartLevelButton" mnemonicParsing="false" onAction="#onRestartLevelButtonPressed" prefHeight="44" prefWidth="125" style="-fx-background-color: #f59e0b; -fx-text-fill: #0f172a; -fx-background-radius: 8px; -fx-font-weight: bold;" text="restart" />
-                        <Button fx:id="nextLevelButton" mnemonicParsing="false" onAction="#onNextLevelButtonPressed" prefHeight="44" prefWidth="125" style="-fx-background-color: #22c55e; -fx-text-fill: white; -fx-background-radius: 8px; -fx-font-weight: bold;" text="next" />
+                        <Label fx:id="winTitleLabel" text="Level Complete!" textFill="WHITE">
+                            <font>
+                                <Font name="System Bold" size="30" />
+                            </font>
+                        </Label>
+                        <Label fx:id="winStarsLabel" text="Stars: 3 ★" textFill="#fbbf24">
+                            <font>
+                                <Font name="System Bold" size="25" />
+                            </font>
+                        </Label>
+                        <Label fx:id="winSummaryLabel" text="" textFill="#e2e8f0" wrapText="true">
+                            <font>
+                                <Font size="20" />
+                            </font>
+                        </Label>
+                        <HBox alignment="CENTER" spacing="14.0">
+                            <children>
+                                <Button fx:id="restartLevelButton" mnemonicParsing="false" onAction="#onRestartLevelButtonPressed" prefHeight="44" prefWidth="125" style="-fx-background-color: #f59e0b; -fx-text-fill: #0f172a; -fx-background-radius: 8px; -fx-font-weight: bold; -fx-cursor: hand;" text="restart" />
+                                <Button fx:id="nextLevelButton" mnemonicParsing="false" onAction="#onNextLevelButtonPressed" prefHeight="44" prefWidth="125" style="-fx-background-color: #22c55e; -fx-text-fill: white; -fx-background-radius: 8px; -fx-font-weight: bold; -fx-cursor: hand;" text="next" />
+                            </children>
+                        </HBox>
                     </children>
-                </HBox>
+                </VBox>
+
+                <VBox fx:id="loseOverlay" alignment="CENTER" managed="false" spacing="14.0" style="-fx-background-color: rgba(15, 23, 42, 0.88); -fx-padding: 28;" visible="false">
+                    <children>
+                        <Label fx:id="loseTitleLabel" style="-fx-text-fill: white; -fx-font-size: 30px; -fx-font-weight: bold;" text="Out of Shots!" />
+                        <Label fx:id="loseSummaryLabel" style="-fx-text-fill: #cbd5e1; -fx-font-size: 20px;" text="No shots remaining." />
+                        <HBox alignment="CENTER" spacing="14.0">
+                            <children>
+                                <Button fx:id="loseRestartButton" onAction="#onLoseRestartButtonPressed" prefHeight="42" prefWidth="135" style="-fx-background-color: #f59e0b; -fx-text-fill: #0f172a; -fx-background-radius: 8px; -fx-font-weight: bold; -fx-cursor: hand;" text="Restart Level" />
+                                <Button fx:id="loseMenuButton" onAction="#onLoseMenuButtonPressed" prefHeight="42" prefWidth="135" style="-fx-background-color: #1e293b; -fx-text-fill: #f8fafc; -fx-border-color: #475569; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-font-weight: bold; -fx-cursor: hand;" text="Back to Menu" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
             </children>
-        </VBox>
-        
-        <VBox fx:id="loseOverlay" alignment="CENTER" spacing="14.0" visible="false" managed="false"
-            style="-fx-background-color: rgba(15, 23, 42, 0.85); -fx-padding: 28;">
-            <children>
-                <Label fx:id="loseTitleLabel" text="Out of Shots!"
-                        style="-fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold;" />
-                <Label fx:id="loseSummaryLabel" text="No shots remaining."
-                        style="-fx-text-fill: #cbd5e1; -fx-font-size: 15px;" />
-            <Button fx:id="loseRestartButton" text="Restart Level" onAction="#onLoseRestartButtonPressed" />
-            <Button fx:id="loseMenuButton" text="Back to Menu" onAction="#onLoseMenuButtonPressed" />
-            </children>
-        </VBox>
+        </StackPane>
     </center>
 
     <right>
-      <StackPane alignment="TOP_CENTER" BorderPane.alignment="CENTER">
-         <children>
-              <VBox fx:id="goalStats" maxHeight="-Infinity" prefHeight="400" prefWidth="165.0" spacing="6.0" style="-fx-padding: 10; -fx-background-color: white; -fx-background-radius: 12px; -fx-border-radius: 12px;">
-                  <children>
-                  <HBox prefHeight="-1.0" prefWidth="145.0">
-                     <children>
-                            <Label prefHeight="-1.0" prefWidth="80.0" style="-fx-font-weight: bold;" text="Stats">
-                           <font>
-                              <Font name="System Bold" size="20.0" />
-                           </font>
+        <StackPane alignment="TOP_CENTER" style="-fx-background-color: #0f172a; -fx-padding: 10;" BorderPane.alignment="CENTER">
+            <children>
+                <VBox fx:id="goalStats" maxHeight="-Infinity" prefHeight="400" prefWidth="170.0" spacing="8.0" style="-fx-padding: 12; -fx-background-color: #1e293b; -fx-background-radius: 12px; -fx-border-color: #334155; -fx-border-radius: 12px;">
+                    <children>
+                        <Label style="-fx-text-fill: #38bdf8; -fx-font-weight: bold;" text="Stats">
+                            <font>
+                                <Font name="System Bold" size="20.0" />
+                            </font>
                         </Label>
-                     </children>
-                  </HBox>
-                  <HBox alignment="CENTER_LEFT" prefHeight="-1.0" prefWidth="145.0">
-                     <children>
-                            <Label text="Shots :">
-                           <font>
-                              <Font name="System Bold" size="16.0" />
-                           </font>
+                        <HBox alignment="CENTER_LEFT" spacing="6.0">
+                            <children>
+                                <Label style="-fx-text-fill: #cbd5e1; -fx-font-weight: bold;" text="Shots :">
+                                    <font>
+                                        <Font name="System Bold" size="15.0" />
+                                    </font>
+                                </Label>
+                                <Label fx:id="shotsLabel" style="-fx-text-fill: #f8fafc;" text="3 / 3">
+                                    <font>
+                                        <Font size="15.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="6.0">
+                            <children>
+                                <Label style="-fx-text-fill: #cbd5e1; -fx-font-weight: bold;" text="Distance :">
+                                    <font>
+                                        <Font name="System Bold" size="15.0" />
+                                    </font>
+                                </Label>
+                                <Label fx:id="distanceLabel" style="-fx-text-fill: #f8fafc;" text="0.00">
+                                    <font>
+                                        <Font size="15.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="6.0">
+                            <children>
+                                <Label style="-fx-text-fill: #cbd5e1; -fx-font-weight: bold;" text="Time :">
+                                    <font>
+                                        <Font name="System Bold" size="15.0" />
+                                    </font>
+                                </Label>
+                                <Label fx:id="timeLabel" style="-fx-text-fill: #f8fafc;" text="0.00">
+                                    <font>
+                                        <Font size="15.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="6.0">
+                            <children>
+                                <Label style="-fx-text-fill: #cbd5e1; -fx-font-weight: bold;" text="Height :">
+                                    <font>
+                                        <Font name="System Bold Italic" size="15.0" />
+                                    </font>
+                                </Label>
+                                <Label fx:id="heightLabel" style="-fx-text-fill: #f8fafc;" text="0.00">
+                                    <font>
+                                        <Font size="15.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="6.0">
+                            <children>
+                                <Label style="-fx-text-fill: #cbd5e1; -fx-font-weight: bold;" text="Goal :">
+                                    <font>
+                                        <Font name="System Bold" size="15.0" />
+                                    </font>
+                                </Label>
+                                <Label fx:id="goalLabel" style="-fx-text-fill: #f8fafc;" text="0">
+                                    <font>
+                                        <Font size="15.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </HBox>
+                        <Label fx:id="summaryLabel" style="-fx-text-fill: #e2e8f0;" text="" visible="false" wrapText="true">
+                            <font>
+                                <Font size="13.0" />
+                            </font>
                         </Label>
-                            <Label fx:id="shotsLabel" text="3 / 3" translateX="6.0" translateY="1.0">
-                           <font>
-                              <Font size="15.0" />
-                           </font>
-                        </Label>
-                     </children>
-                  </HBox>
-                  <HBox alignment="CENTER_LEFT" prefHeight="-1.0" prefWidth="145.0">
-                     <children>
-                            <Label text="Distance :">
-                           <font>
-                              <Font name="System Bold" size="16.0" />
-                           </font>
-                        </Label>
-                            <Label fx:id="distanceLabel" text="0.00" translateX="6.0" translateY="1.0">
-                           <font>
-                              <Font size="15.0" />
-                           </font>
-                        </Label>
-                     </children>
-                  </HBox>
-                  <HBox alignment="CENTER_LEFT" prefHeight="-1.0" prefWidth="145.0">
-                     <children>
-                            <Label text="Time :">
-                           <font>
-                              <Font name="System Bold" size="16.0" />
-                           </font>
-                        </Label>
-                            <Label fx:id="timeLabel" text="0.00" translateX="6.0" translateY="1.0">
-                           <font>
-                              <Font size="15.0" />
-                           </font>
-                        </Label>
-                     </children>
-                  </HBox>
-                  <HBox alignment="CENTER_LEFT" prefHeight="-1.0" prefWidth="145.0">
-                     <children>
-                            <Label text="Height :">
-                           <font>
-                              <Font name="System Bold Italic" size="16.0" />
-                           </font>
-                        </Label>
-                            <Label fx:id="heightLabel" text="0.00" translateX="6.0" translateY="1.0">
-                           <font>
-                              <Font size="15.0" />
-                           </font>
-                        </Label>
-                     </children>
-                  </HBox>
-                  <HBox alignment="CENTER_LEFT" prefHeight="-1.0" prefWidth="145.0">
-                     <children>
-                            <Label text="Goal :">
-                           <font>
-                              <Font name="System Bold" size="16.0" />
-                           </font>
-                        </Label>
-                            <Label fx:id="goalLabel" text="0" translateX="6.0" translateY="1.0">
-                           <font>
-                              <Font size="15.0" />
-                           </font>
-                        </Label>
-                     </children>
-                  </HBox>
-                  <Label fx:id="summaryLabel" text="" visible="false" wrapText="true">
-                     <font>
-                        <Font size="13.0" />
-                     </font>
-                  </Label>
-                  </children>
-              </VBox>
-         </children>
-      </StackPane>
+                    </children>
+                </VBox>
+            </children>
+        </StackPane>
     </right>
-   <top>
-   <Label fx:id="victoryLabel" visible="false" BorderPane.alignment="CENTER">
-      <font>
-         <Font size="74.0" />
-      </font>
-   </Label>
-</top>
 </BorderPane>
