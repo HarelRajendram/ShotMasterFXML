@@ -522,7 +522,7 @@ public class GameScreenController {
             pngObstacle.setVisible(showWall);
             pngObstacle.setManaged(false);
             if (showWall) {
-                double wallWidth = Math.max(26.0, stackWidth * 0.034);
+                double wallWidth = Math.max(85.0, stackWidth * 0.034);
                 double wallHeight = Math.max(120.0, grassTopPositionY * 0.56);
                 pngObstacle.setFitWidth(wallWidth);
                 pngObstacle.setFitHeight(wallHeight);
