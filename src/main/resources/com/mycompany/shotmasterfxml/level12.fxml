@@ -31,10 +31,9 @@
          </image>
       </ImageView>
       <Rectangle fx:id="gapWallTop1" arcHeight="6.0" arcWidth="6.0" fill="#50575e" height="116.0" layoutX="278.0" layoutY="0.0" stroke="BLACK" strokeType="INSIDE" width="28.0" />
-      <Rectangle fx:id="gapWallBottom1" arcHeight="6.0" arcWidth="6.0" fill="#50575e" height="213.0" layoutX="278.0" layoutY="192.0" stroke="BLACK" strokeType="INSIDE" width="28.0" />
+      <Rectangle fx:id="gapWallBottom1" arcHeight="6.0" arcWidth="6.0" fill="#50575e" height="213.0" layoutX="278.0" layoutY="224.0" stroke="BLACK" strokeType="INSIDE" width="28.0" />
       <Rectangle fx:id="rectObstacle" arcHeight="6.0" arcWidth="6.0" fill="#461111" height="135.0" layoutX="487.0" layoutY="135.0" stroke="BLACK" strokeType="INSIDE" width="28.0" />
       <Rectangle fx:id="rotObstacle1" arcHeight="6.0" arcWidth="6.0" fill="#461111" height="108.0" layoutX="603.0" layoutY="124.0" stroke="BLACK" strokeType="INSIDE" width="25.0" />
       <Rectangle fx:id="rectObstacle1" arcHeight="6.0" arcWidth="6.0" fill="#461111" height="130.0" layoutX="708.0" layoutY="146.0" stroke="BLACK" strokeType="INSIDE" width="28.0" />
-      <Rectangle fx:id="rotObstacle2" arcHeight="6.0" arcWidth="6.0" fill="#461111" height="108.0" layoutX="812.0" layoutY="157.0" stroke="BLACK" strokeType="INSIDE" width="25.0" />
    </children>
 </AnchorPane>
