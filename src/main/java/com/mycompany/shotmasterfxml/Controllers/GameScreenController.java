@@ -8,6 +8,7 @@ import com.mycompany.shotmasterfxml.MusicManager;
 import com.mycompany.shotmasterfxml.ObstacleAnimator;
 import com.mycompany.shotmasterfxml.Physics;
 import com.mycompany.shotmasterfxml.Score;
+import com.mycompany.shotmasterfxml.SoundEffectManager;
 import java.io.IOException;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
@@ -71,6 +72,8 @@ public class GameScreenController {
     private Label summaryLabel;
     @FXML
     private Label levelLabel;
+    @FXML
+    private Label trainingBannerLabel;
 
     @FXML
     private VBox winOverlay;
@@ -132,8 +135,6 @@ public class GameScreenController {
     private BallAnimator animator;
     private StackPane centerStack;
     private Score score;
-    @FXML
-    private Label trainingBannerLabel;
 
     public void initialize() {
         this.score = new Score(this);
@@ -300,7 +301,7 @@ public class GameScreenController {
         String lowerCasePath = (fxmlPath != null) ? fxmlPath.toLowerCase() : "";
 
         if (lowerCasePath.contains("level12")) {
-            MusicManager.play("/com/mycompany/shotmasterfxml/FinalBoss.mp3");
+            MusicManager.play("/com/mycompany/shotmasterfxml/Sounds/FinalBoss.mp3");
             obstacleAnimator.moveVertical(gapWallTop1, 24.0, 1.5);
             obstacleAnimator.moveVertical(gapWallBottom1, -24.0, 1.5);
             obstacleAnimator.moveVertical(obsRect1, -110.0, 1.3);
@@ -309,43 +310,43 @@ public class GameScreenController {
             obstacleAnimator.rotateObstacle(rotObstacle2, 0.85);
             obstacleAnimator.moveGoalPlatformCircular(soccerNet, goalPlatform, 42.0, 26.0, 2.3);
         } else if (lowerCasePath.contains("level11")) {
-            MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
+            MusicManager.play("/com/mycompany/shotmasterfxml/Sounds/Party.mp3");
             obstacleAnimator.moveVertical(gapWallTop1, 20.0, 1.8);
             obstacleAnimator.moveVertical(gapWallBottom1, -20.0, 1.8);
             obstacleAnimator.moveVertical(obsRect1, -95.0, 1.5);
             obstacleAnimator.moveVertical(obsRect2, -105.0, 1.9);
             obstacleAnimator.moveGoalPlatformHorizontal(soccerNet, goalPlatform, -75.0, 1.8);
         } else if (lowerCasePath.contains("level10")) {
-            MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
+            MusicManager.play("/com/mycompany/shotmasterfxml/Sounds/Party.mp3");
             obstacleAnimator.moveVertical(obsRect1, -95.0, 2.3);
             obstacleAnimator.moveVertical(obsRect2, -85.0, 1.4);
             obstacleAnimator.rotateObstacle(rotObstacle1, 1.4);
             obstacleAnimator.moveGoalPlatformCircular(soccerNet, goalPlatform, 38.0, 22.0, 2.8);
         } else if (lowerCasePath.contains("level9")) {
-            MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
+            MusicManager.play("/com/mycompany/shotmasterfxml/Sounds/LetsGetBack.mp3");
             obstacleAnimator.moveVertical(gapWallTop1, 20.0, 1.9);
             obstacleAnimator.moveVertical(gapWallBottom1, -20.0, 1.9);
             obstacleAnimator.moveVertical(gapWallTop2, -20.0, 2.3);
             obstacleAnimator.moveVertical(gapWallBottom2, 20.0, 2.3);
         } else if (lowerCasePath.contains("level8")) {
-            MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
+            MusicManager.play("/com/mycompany/shotmasterfxml/Sounds/LetsGetBack.mp3");
             obstacleAnimator.rotateObstacle(rotObstacle1, 2.2);
             obstacleAnimator.rotateObstacle(rotObstacle2, 1.6);
             obstacleAnimator.moveGoalPlatformVertical(soccerNet, goalPlatform, -55.0, 2.2);
         } else if (lowerCasePath.contains("level7")) {
-            MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
+            MusicManager.play("/com/mycompany/shotmasterfxml/Sounds/LetsGetBack.mp3");
             obstacleAnimator.moveGoalPlatformCircular(soccerNet, goalPlatform, 35.0, 20.0, 3.4);
         } else if (lowerCasePath.contains("level6")) {
-            MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
+            MusicManager.play("/com/mycompany/shotmasterfxml/Sounds/lemonade.mp3");
         } else if (lowerCasePath.contains("level5")) {
-            MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
+            MusicManager.play("/com/mycompany/shotmasterfxml/Sounds/lemonade.mp3");
             obstacleAnimator.rotateObstacle(rotObstacle1, 2.5);
             obstacleAnimator.moveGoalPlatformHorizontal(soccerNet, goalPlatform, -60.0, 3.0);
         } else if (lowerCasePath.contains("level4")) {
-            MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
+            MusicManager.play("/com/mycompany/shotmasterfxml/Sounds/lemonade.mp3");
             obstacleAnimator.moveVertical(obsRect1, -85.0, 2.2);
         } else {
-            MusicManager.play("/com/mycompany/shotmasterfxml/bgm.mp3");
+            MusicManager.play("/com/mycompany/shotmasterfxml/Sounds/bgm.mp3");
         }
     }
 
@@ -703,6 +704,7 @@ public class GameScreenController {
         shotsUsed++;
         updateShotsLabel();
         score.resetShot();
+        SoundEffectManager.playKick();
 
         double distance = Physics.getTotalDisplacement(this.velocity, this.angle);
         distanceLabel.setText(String.format("%.2f", distance));
@@ -727,6 +729,7 @@ public class GameScreenController {
             int earnedStars = calculateStars(shotsUsed, maxShots);
             Game.recordWin(currentLevel, earnedStars);
             Game.setLastResult(currentLevel, earnedStars, shotsUsed, distanceMeters);
+            SoundEffectManager.playGoalCelebration();
 
             victoryLabel.setText("YOU WIN! (" + earnedStars + "★)");
             victoryLabel.setVisible(true);
@@ -741,6 +744,7 @@ public class GameScreenController {
             victoryLabel.setText("OUT OF SHOTS");
             victoryLabel.setVisible(true);
             setAimLineVisible(false);
+            SoundEffectManager.playOutOfShotsBoo();
             showLoseOverlay();
         } else {
             startButton.setDisable(false);
@@ -831,6 +835,7 @@ public class GameScreenController {
 
     @FXML
     private void onLoseMenuButtonPressed(ActionEvent event) throws IOException {
+        MusicManager.stop();
         obstacleAnimator.stopAll();
         if (animator != null) {
             animator.stop();
@@ -852,6 +857,7 @@ public class GameScreenController {
 
     @FXML
     private void onBackButtonPressed(ActionEvent event) throws IOException {
+        MusicManager.stop();
         obstacleAnimator.stopAll();
         if (animator != null) {
             animator.stop();
@@ -861,6 +867,7 @@ public class GameScreenController {
 
     @FXML
     private void onExitGameButtonPressed(ActionEvent event) {
+        MusicManager.stop();
         obstacleAnimator.stopAll();
         if (animator != null) {
             animator.stop();

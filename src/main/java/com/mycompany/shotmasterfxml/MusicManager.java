@@ -4,7 +4,6 @@ import java.net.URL;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 
-
 /*
 @author
 */
@@ -14,10 +13,10 @@ public final class MusicManager {
     private static String currentTrack;
     private static double volume = 0.17;
 
-    private MusicManager() {}
+    private MusicManager() {
+    }
 
     public static void play(String resourcePath) {
-        
         if (player != null
                 && resourcePath.equals(currentTrack)
                 && player.getStatus() == MediaPlayer.Status.PLAYING) {
@@ -41,10 +40,19 @@ public final class MusicManager {
 
     public static void stop() {
         if (player != null) {
-            player.stop();
-            player.dispose();
-            player = null;
-            currentTrack = null;
+            try {
+                MediaPlayer.Status status = player.getStatus();
+                if (status == MediaPlayer.Status.PLAYING
+                        || status == MediaPlayer.Status.PAUSED
+                        || status == MediaPlayer.Status.READY) {
+                    player.stop();
+                }
+                player.dispose();
+            } catch (Exception ignored) {
+            } finally {
+                player = null;
+                currentTrack = null;
+            }
         }
     }
 

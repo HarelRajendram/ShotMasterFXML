@@ -1,6 +1,7 @@
 package com.mycompany.shotmasterfxml.Controllers;
 
 import com.mycompany.shotmasterfxml.App;
+import com.mycompany.shotmasterfxml.MusicManager;
 import java.io.IOException;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
@@ -11,7 +12,9 @@ import javafx.scene.control.TitledPane;
 import javafx.scene.layout.AnchorPane;
 
 public class StartScreenController {
-    
+
+    private static final String START_SCREEN_MUSIC = "/com/mycompany/shotmasterfxml/Sounds/WarHero.mp3";
+
     @FXML
     private Label titleLabel;
     @FXML
@@ -26,13 +29,24 @@ public class StartScreenController {
     private TitledPane howToPlayPane;
 
     @FXML
+    public void initialize() {
+        startScreenMusic();
+    }
+
+    private void startScreenMusic() {
+        if (START_SCREEN_MUSIC != null && !START_SCREEN_MUSIC.isBlank()) {
+            MusicManager.play(START_SCREEN_MUSIC);
+        }
+    }
+
+    @FXML
     private void onPlayButtonPressed(ActionEvent event) throws IOException {
         App.setRootAndGetLoader("LevelScreen");
-        
     }
-    
+
     @FXML
     private void onExitGameButtonPressed(ActionEvent event) {
+        MusicManager.stop();
         Platform.exit();
         System.exit(0);
     }
