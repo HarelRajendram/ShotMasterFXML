@@ -9,6 +9,10 @@ import javafx.animation.TranslateTransition;
 import javafx.scene.Node;
 import javafx.util.Duration;
 
+/**
+ * Animates obstacles and goal platforms using looping translations, rotations,
+ * and circular motion, and resets animated nodes when stopped.
+ */
 public class ObstacleAnimator {
 
     private final List<TranslateTransition> translateTransitions = new ArrayList<>();
@@ -16,6 +20,13 @@ public class ObstacleAnimator {
     private final List<AnimationTimer> orbitTimers = new ArrayList<>();
     private final List<Node> animatedNodes = new ArrayList<>();
 
+    /**
+     * Animates a visible obstacle back and forth vertically from its current position.
+     *
+     * @param obstacle        target obstacle node
+     * @param distanceY       vertical offset in pixels
+     * @param durationSeconds duration of one direction in seconds
+     */
     public void moveVertical(Node obstacle, double distanceY, double durationSeconds) {
         if (obstacle != null && obstacle.isVisible()) {
             registerNode(obstacle);
@@ -29,6 +40,14 @@ public class ObstacleAnimator {
         }
     }
 
+    /**
+     * Animates a visible goal platform and goal node together vertically.
+     *
+     * @param goalNode        goal node to move with the platform
+     * @param platformNode    visible platform node under the goal
+     * @param distanceY       vertical offset in pixels
+     * @param durationSeconds duration of one direction in seconds
+     */
     public void moveGoalPlatformVertical(Node goalNode, Node platformNode, double distanceY, double durationSeconds) {
         if (goalNode != null && platformNode != null && platformNode.isVisible()) {
             registerNode(platformNode);
@@ -52,6 +71,14 @@ public class ObstacleAnimator {
         }
     }
 
+    /**
+     * Animates a visible goal platform and goal node together horizontally.
+     *
+     * @param goalNode        goal node to move with the platform
+     * @param platformNode    visible platform node under the goal
+     * @param distanceX       horizontal offset in pixels
+     * @param durationSeconds duration of one direction in seconds
+     */
     public void moveGoalPlatformHorizontal(Node goalNode, Node platformNode, double distanceX, double durationSeconds) {
         if (goalNode != null && platformNode != null && platformNode.isVisible()) {
             registerNode(platformNode);
@@ -75,6 +102,15 @@ public class ObstacleAnimator {
         }
     }
 
+    /**
+     * Moves a visible goal platform and goal node along an elliptical/circular path.
+     *
+     * @param goalNode      goal node to move with the platform
+     * @param platformNode  visible platform node under the goal
+     * @param radiusX       horizontal motion radius in pixels
+     * @param radiusY       vertical motion radius in pixels
+     * @param periodSeconds time in seconds to complete one full cycle
+     */
     public void moveGoalPlatformCircular(
             Node goalNode,
             Node platformNode,
@@ -105,6 +141,12 @@ public class ObstacleAnimator {
         }
     }
 
+    /**
+     * Continuously rotates a visible obstacle by 360 degrees per cycle.
+     *
+     * @param obstacle             target obstacle node
+     * @param secondsPerRevolution duration of one full rotation in seconds
+     */
     public void rotateObstacle(Node obstacle, double secondsPerRevolution) {
         if (obstacle != null && obstacle.isVisible()) {
             registerNode(obstacle);
@@ -117,13 +159,15 @@ public class ObstacleAnimator {
         }
     }
 
+    /**
+     * Stops all active transitions and timers and resets transforms on tracked nodes.
+     */
     public void stopAll() {
         for (TranslateTransition transition : translateTransitions) {
             if (transition != null) {
                 transition.stop();
             }
         }
-        
         translateTransitions.clear();
 
         for (RotateTransition transition : rotateTransitions) {
@@ -131,7 +175,6 @@ public class ObstacleAnimator {
                 transition.stop();
             }
         }
-        
         rotateTransitions.clear();
 
         for (AnimationTimer timer : orbitTimers) {
@@ -139,7 +182,6 @@ public class ObstacleAnimator {
                 timer.stop();
             }
         }
-        
         orbitTimers.clear();
 
         for (Node node : animatedNodes) {
@@ -149,7 +191,6 @@ public class ObstacleAnimator {
                 node.setRotate(0.0);
             }
         }
-        
         animatedNodes.clear();
     }
 

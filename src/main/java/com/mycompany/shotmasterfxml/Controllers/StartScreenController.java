@@ -11,6 +11,10 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TitledPane;
 import javafx.scene.layout.AnchorPane;
 
+/**
+ * Controls the start screen, including background music playback,
+ * navigation to level selection, and exiting the application.
+ */
 public class StartScreenController {
 
     private static final String START_SCREEN_MUSIC = "/com/mycompany/shotmasterfxml/Sounds/WarHero.mp3";
@@ -28,12 +32,15 @@ public class StartScreenController {
     @FXML
     private TitledPane howToPlayPane;
 
+    /**
+     * Initializes the start screen and starts the title music track.
+     */
     @FXML
     public void initialize() {
-        startScreenMusic();
+        startStartScreenMusic();
     }
 
-    private void startScreenMusic() {
+    private void startStartScreenMusic() {
         if (START_SCREEN_MUSIC != null && !START_SCREEN_MUSIC.isBlank()) {
             MusicManager.play(START_SCREEN_MUSIC);
         }

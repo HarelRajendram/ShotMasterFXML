@@ -6,6 +6,7 @@ import com.mycompany.shotmasterfxml.MusicManager;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.ResourceBundle;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
@@ -19,19 +20,19 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 
 /**
- * FXML Controller class
- *
- * @author scrub
+ * Controls the level selection screen, including level unlock and star states,
+ * navigation to gameplay or the start screen, and screen audio.
  */
 public class LevelScreenController implements Initializable {
+
     private static final String LEVEL_SELECT_MUSIC = "/com/mycompany/shotmasterfxml/Sounds/noPole.mp3";
+
+    private final List<Button> buttons = new ArrayList<>();
 
     @FXML
     private GridPane buttonGrid;
     @FXML
     private Button backButton;
-
-    ArrayList<Button> buttons = new ArrayList<>();
     @FXML
     private AnchorPane levelRootPane;
     @FXML
@@ -39,9 +40,16 @@ public class LevelScreenController implements Initializable {
     @FXML
     private Button exitGameButton;
 
+    /**
+     * Initializes level select music and configures level buttons with unlock status,
+     * star ratings, and click handlers.
+     *
+     * @param url location used to resolve relative paths for the root object else null
+     * @param rb  resources used to localize the root object or else null
+     */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        startScreenMusic();
+        startLevelSelectMusic();
 
         for (Node node : buttonGrid.getChildren()) {
             if (node instanceof Button) {
@@ -63,29 +71,34 @@ public class LevelScreenController implements Initializable {
                 button.setText("Level " + level + "\n☆☆☆");
             }
 
-            button.setOnAction(e -> {
-                try {
-                    System.out.println("Level clicked: " + level);
-                    FXMLLoader loader = App.setRootAndGetLoader("GameScreen");
-                    GameScreenController gameController = loader.getController();
-                    gameController.loadLevel(level);
-                } catch (Exception ex) {
-                    ex.printStackTrace();
-                }
-            });
+            button.setOnAction(event -> openLevel(level));
         }
     }
 
-    private void startScreenMusic() {
+    private void startLevelSelectMusic() {
         if (LEVEL_SELECT_MUSIC != null && !LEVEL_SELECT_MUSIC.isBlank()) {
             MusicManager.play(LEVEL_SELECT_MUSIC);
         }
     }
 
+    private void openLevel(int level) {
+        try {
+            FXMLLoader loader = App.setRootAndGetLoader("GameScreen");
+            GameScreenController gameController = loader.getController();
+            gameController.loadLevel(level);
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+    }
+
     private int parseLevelNumber(String text) {
-        if (text == null) return 1;
+        if (text == null) {
+            return 1;
+        }
         String digits = text.replaceAll("\\D+", "");
-        if (digits.isEmpty()) return 1;
+        if (digits.isEmpty()) {
+            return 1;
+        }
         return Integer.parseInt(digits);
     }
 

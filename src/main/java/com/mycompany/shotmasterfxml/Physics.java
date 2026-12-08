@@ -1,35 +1,50 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.mycompany.shotmasterfxml;
 
-
 /**
- *
- * @author macos
+ * Provides projectile motion formulas for calculating total flight time,
+ * horizontal displacement, and maximum height.
  */
-public class Physics {
-    
+public final class Physics {
+
     public static final double GRAVITY = 9.81;
-    public static final double PIXELS_PER_METER = 10;
-    
-      
+    public static final double PIXELS_PER_METER = 10.0;
+
+    private Physics() {
+    }
+
+    /**
+     * Calculates total flight time on level ground in seconds.
+     *
+     * @param velocity       initial launch speed in meters per second
+     * @param angleInDegrees launch angle in degrees above horizontal
+     * @return total flight time in seconds
+     */
     public static double getTotalTime(double velocity, double angleInDegrees) {
         double angleInRadians = Math.toRadians(angleInDegrees);
-        double time = ((2 * velocity) * (Math.sin(angleInRadians))) / 9.81;
-        return time;
+        return (2.0 * velocity * Math.sin(angleInRadians)) / GRAVITY;
     }
-    
+
+    /**
+     * Calculates horizontal range on level ground in meters.
+     *
+     * @param velocity       initial launch speed in meters per second
+     * @param angleInDegrees launch angle in degrees above horizontal
+     * @return horizontal displacement in meters
+     */
     public static double getTotalDisplacement(double velocity, double angleInDegrees) {
         double angleInRadians = Math.toRadians(angleInDegrees);
-        double distance = ((Math.pow(velocity, 2)) * (Math.sin(angleInRadians * 2))) / 9.81;
-        return distance;
-    }   
-    
+        return (Math.pow(velocity, 2.0) * Math.sin(angleInRadians * 2.0)) / GRAVITY;
+    }
+
+    /**
+     * Calculates peak vertical height reached during flight in meters.
+     *
+     * @param velocity       initial launch speed in meters per second
+     * @param angleInDegrees launch angle in degrees above horizontal
+     * @return maximum height in meters
+     */
     public static double getMaxHeight(double velocity, double angleInDegrees) {
         double angleInRadians = Math.toRadians(angleInDegrees);
-        double height = ((Math.pow(velocity, 2)) * (Math.pow(Math.sin(angleInRadians), 2))) / (2 * 9.81);
-        return height;
+        return (Math.pow(velocity, 2.0) * Math.pow(Math.sin(angleInRadians), 2.0)) / (2.0 * GRAVITY);
     }
 }

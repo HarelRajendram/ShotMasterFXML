@@ -4,18 +4,24 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BooleanSupplier;
 import javafx.animation.AnimationTimer;
+import javafx.geometry.Bounds;
 import javafx.scene.Node;
 import javafx.scene.effect.MotionBlur;
 import javafx.scene.image.ImageView;
 
+/**
+ * Animates projectile motion, spin, obstacle collisions, and boundary exits for the ball.
+ */
 public class BallAnimator {
 
     private static final double GRAVITY = 9.81;
-    private static final double METERS_TO_PIXELS = 15;
+    private static final double METERS_TO_PIXELS = 15.0;
 
     private final ImageView ball;
-    private final double startX, startY;
-    private final double levelWidth, levelHeight;
+    private final double startX;
+    private final double startY;
+    private final double levelWidth;
+    private final double levelHeight;
 
     private BooleanSupplier stopCondition = () -> false;
     private Runnable onFinished = () -> {};
@@ -24,6 +30,15 @@ public class BallAnimator {
     private final List<Node> obstacles = new ArrayList<>();
     private Runnable obstaclesHit = () -> {};
 
+    /**
+     * Creates a projectile animator anchored to the ball's starting position and playfield bounds.
+     *
+     * @param ball        the ball node to animate
+     * @param startX      initial layout X coordinate in pixels
+     * @param startY      initial layout Y coordinate in pixels
+     * @param levelWidth  fallback playfield width in pixels
+     * @param levelHeight fallback playfield height in pixels
+     */
     public BallAnimator(ImageView ball, double startX, double startY,
                         double levelWidth, double levelHeight) {
         this.ball = ball;
@@ -33,14 +48,30 @@ public class BallAnimator {
         this.levelHeight = levelHeight;
     }
 
+    /**
+     * Sets an early-stop condition that is evaluated each frame (for example scoring a goal).
+     *
+     * @param condition supplier returning true to stop the shot early
+     */
     public void setStopCondition(BooleanSupplier condition) {
         this.stopCondition = condition;
     }
 
+    /**
+     * Sets the callback invoked when a shot finishes normally or via stop condition.
+     *
+     * @param callback runnable to execute on shot completion
+     */
     public void setOnFinished(Runnable callback) {
         this.onFinished = callback;
     }
 
+    /**
+     * Starts a projectile animation using the given launch speed and elevation angle.
+     *
+     * @param velocity     initial speed in meters per second
+     * @param angleDegrees launch angle in degrees above horizontal
+     */
     public void start(double velocity, double angleDegrees) {
         stop();
 
@@ -114,7 +145,7 @@ public class BallAnimator {
                 }
 
                 boolean obstacleTouched = false;
-                javafx.geometry.Bounds ballBounds = ball.getBoundsInParent();
+                Bounds ballBounds = ball.getBoundsInParent();
                 for (Node obs : obstacles) {
                     if (obs != null && ballBounds.intersects(obs.getBoundsInParent())) {
                         obstacleTouched = true;
@@ -134,6 +165,9 @@ public class BallAnimator {
         timer.start();
     }
 
+    /**
+     * Stops the active animation timer if running.
+     */
     public void stop() {
         if (timer != null) {
             timer.stop();
@@ -141,6 +175,9 @@ public class BallAnimator {
         }
     }
 
+    /**
+     * Stops any running animation and returns the ball to its starting position and state.
+     */
     public void reset() {
         stop();
         ball.setLayoutX(startX);
@@ -151,15 +188,27 @@ public class BallAnimator {
 
     private void finish() {
         stop();
-        onFinished.run();
+        if (onFinished != null) {
+            onFinished.run();
+        }
     }
 
+    /**
+     * Registers an obstacle node to check for collisions during flight.
+     *
+     * @param obstacle obstacle node to add
+     */
     public void addObstacle(Node obstacle) {
-        if (obstacles != null && !obstacles.contains(obstacle)) {
+        if (obstacle != null && !obstacles.contains(obstacle)) {
             obstacles.add(obstacle);
         }
     }
 
+    /**
+     * Sets the callback invoked when the ball collides with a registered obstacle.
+     *
+     * @param callback runnable to execute on obstacle collision
+     */
     public void setObstacle(Runnable callback) {
         this.obstaclesHit = callback;
     }
