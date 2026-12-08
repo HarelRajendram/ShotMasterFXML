@@ -29,17 +29,17 @@ public final class Game {
     }
 
     /**
-     * Returns the configuration for a valid level, or {@code null} if invalid.
+     * Returns the configuration for a valid level or null if invalid.
      *
      * @param level 1-based level index
-     * @return level configuration or {@code null}
+     * @return level configuration or null
      */
     public static LevelConfig getConfig(int level) {
         return isValid(level) ? LevelConfig.forLevel(level) : null;
     }
 
     /**
-     * Returns the maximum shots allowed for a level, or {@code 0} if invalid.
+     * Returns the maximum shots allowed for a level or 0 if invalid.
      *
      * @param level 1-based level index
      * @return maximum shot count for the level

@@ -40,7 +40,7 @@ public final class SoundEffectManager {
     }
 
     /**
-     * Plays a sound effect from the given class path resource path and disposes the player when finished.
+     * Plays a sound effect from the given class path resource path
      *
      * @param resourcePath class path path to the audio file
      */
@@ -63,7 +63,7 @@ public final class SoundEffectManager {
     }
 
     /**
-     * Sets the sound effect volume clamped between {@code 0.0} and {@code 1.0}.
+     * Sets the sound effect volume
      *
      * @param newVolume desired sound effect volume
      */
@@ -72,7 +72,7 @@ public final class SoundEffectManager {
     }
 
     /**
-     * Returns the current sound effect volume between {@code 0.0} and {@code 1.0}.
+     * Returns the current sound effect volume
      *
      * @return current sound effect volume
      */

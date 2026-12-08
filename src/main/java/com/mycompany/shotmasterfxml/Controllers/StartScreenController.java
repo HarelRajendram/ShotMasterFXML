@@ -47,7 +47,7 @@ public class StartScreenController {
     }
 
     @FXML
-    private void onPlayButtonPressed(ActionEvent event) throws IOException {
+    public void onPlayButtonPressed(ActionEvent event) throws IOException {
         App.setRootAndGetLoader("LevelScreen");
     }
 
