@@ -18,7 +18,7 @@
    <children>
       <ImageView fx:id="soccerField" fitHeight="${levelRootPane.height}" fitWidth="${levelRootPane.width}" pickOnBounds="true" preserveRatio="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <image>
-            <Image url="@soccerField.jpg" />
+            <Image url="@images/soccerField.jpg" />
          </image>
       </ImageView>
 

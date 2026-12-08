@@ -123,6 +123,7 @@ public class ObstacleAnimator {
                 transition.stop();
             }
         }
+        
         translateTransitions.clear();
 
         for (RotateTransition transition : rotateTransitions) {
@@ -130,6 +131,7 @@ public class ObstacleAnimator {
                 transition.stop();
             }
         }
+        
         rotateTransitions.clear();
 
         for (AnimationTimer timer : orbitTimers) {
@@ -137,6 +139,7 @@ public class ObstacleAnimator {
                 timer.stop();
             }
         }
+        
         orbitTimers.clear();
 
         for (Node node : animatedNodes) {
@@ -146,6 +149,7 @@ public class ObstacleAnimator {
                 node.setRotate(0.0);
             }
         }
+        
         animatedNodes.clear();
     }
 
