@@ -6,12 +6,15 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 
 /**
@@ -27,6 +30,12 @@ public class LevelScreenController implements Initializable {
     private Button backButton;
     
     ArrayList<Button> buttons = new ArrayList();
+    @FXML
+    private AnchorPane levelRootPane;
+    @FXML
+    private ImageView soccerField;
+    @FXML
+    private Button exitGameButton;
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -75,5 +84,11 @@ public class LevelScreenController implements Initializable {
     @FXML
         private void onBackButtonPressed(ActionEvent event) throws IOException {
         App.setRootAndGetLoader("StartScreen");
+    }
+        
+    @FXML
+    private void onExitGameButtonPressed(ActionEvent event) {
+        Platform.exit();
+        System.exit(0);
     }
 }

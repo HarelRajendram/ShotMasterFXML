@@ -40,6 +40,7 @@
             </VBox>
          </center>
       </BorderPane>
+      <Button fx:id="exitGameButton" mnemonicParsing="false" onAction="#onExitGameButtonPressed" prefHeight="40.0" prefWidth="130.0" style="-fx-background-color: #e11d48; -fx-text-fill: white; -fx-background-radius: 10px; -fx-font-weight: bold; -fx-font-size: 15px; -fx-cursor: hand;" text="EXIT GAME" AnchorPane.leftAnchor="32.0" AnchorPane.topAnchor="32.0" />
       <TitledPane fx:id="howToPlayPane" animated="true" collapsible="true" expanded="false" prefWidth="420.0" style="-fx-font-size: 18px; -fx-font-weight: bold;" text="How to Play ▾" AnchorPane.rightAnchor="32.0" AnchorPane.topAnchor="32.0">
          <content>
             <VBox prefWidth="418.0" spacing="14.0" style="-fx-background-color: rgba(15, 23, 42, 0.94); -fx-padding: 22px;">

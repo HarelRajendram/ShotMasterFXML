@@ -13,16 +13,6 @@ public final class LevelConfig {
     }
 
     public static LevelConfig forLevel(int level) {
-        switch (level) {
-            case 4:
-            case 5:
-                return new LevelConfig(4);
-            case 10:
-            case 11:
-            case 12:
-                return new LevelConfig(2);
-            default:
-                return new LevelConfig(3);
-        }
+        return new LevelConfig(3);
     }
 }

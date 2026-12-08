@@ -9,7 +9,6 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
@@ -26,19 +25,24 @@
 
       <BorderPane AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <top>
-            <HBox alignment="CENTER_LEFT" spacing="24.0" BorderPane.alignment="CENTER">
+            <BorderPane prefHeight="76.0" BorderPane.alignment="CENTER">
                <padding>
                   <Insets bottom="16.0" left="32.0" right="32.0" top="24.0" />
                </padding>
-               <children>
-                  <Button fx:id="backButton" mnemonicParsing="false" onAction="#onBackButtonPressed" prefHeight="38.0" prefWidth="105.0" style="-fx-background-color: #334155; -fx-text-fill: white; -fx-background-radius: 8px; -fx-font-weight: bold;" text="&lt;- BACK" />
-                  <Label text="Pick a level" textFill="WHITE" HBox.hgrow="ALWAYS">
+               <left>
+                  <Button fx:id="backButton" mnemonicParsing="false" onAction="#onBackButtonPressed" prefHeight="38.0" prefWidth="115.0" style="-fx-background-color: #334155; -fx-text-fill: white; -fx-background-radius: 8px; -fx-font-weight: bold; -fx-cursor: hand;" text="&lt;- BACK" BorderPane.alignment="CENTER" />
+               </left>
+               <center>
+                  <Label alignment="CENTER" text="Select a level" textFill="WHITE" BorderPane.alignment="CENTER">
                      <font>
-                        <Font name="System Bold" size="30.0" />
+                        <Font name="System Bold" size="38.0" />
                      </font>
                   </Label>
-               </children>
-            </HBox>
+               </center>
+               <right>
+                  <Button fx:id="exitGameButton" mnemonicParsing="false" onAction="#onExitGameButtonPressed" prefHeight="38.0" prefWidth="115.0" style="-fx-background-color: #e11d48; -fx-text-fill: white; -fx-background-radius: 8px; -fx-font-weight: bold; -fx-cursor: hand;" text="EXIT GAME" BorderPane.alignment="CENTER" />
+               </right>
+            </BorderPane>
          </top>
 
          <center>
@@ -58,40 +62,40 @@
                   <RowConstraints minHeight="70.0" prefHeight="110.0" vgrow="SOMETIMES" />
                </rowConstraints>
                <children>
-                  <Button alignment="CENTER" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" style="-fx-background-color: linear-gradient(to bottom right, #2563EB, #60A5FA); -fx-background-radius: 14px;" text="Level 1" textAlignment="CENTER" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                  <Button alignment="CENTER" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" style="-fx-background-color: #2563EB; -fx-background-radius: 14px; -fx-cursor: hand;" text="Level 1" textAlignment="CENTER" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="0">
                      <font><Font size="16.0" /></font>
                   </Button>
-                  <Button alignment="CENTER" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" style="-fx-background-color: linear-gradient(to bottom right, #10B981, #34D399); -fx-background-radius: 14px;" text="Level 2" textAlignment="CENTER" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                  <Button alignment="CENTER" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" style="-fx-background-color: #10B981; -fx-background-radius: 14px; -fx-cursor: hand;" text="Level 2" textAlignment="CENTER" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="0">
                      <font><Font size="16.0" /></font>
                   </Button>
-                  <Button alignment="CENTER" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" style="-fx-background-color: linear-gradient(to bottom right, #F59E0B, #FBBF24); -fx-background-radius: 14px;" text="Level 3" textAlignment="CENTER" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                  <Button alignment="CENTER" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" style="-fx-background-color: #F59E0B; -fx-background-radius: 14px; -fx-cursor: hand;" text="Level 3" textAlignment="CENTER" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="0">
                      <font><Font size="16.0" /></font>
                   </Button>
-                  <Button alignment="CENTER" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" style="-fx-background-color: linear-gradient(to bottom right, #EF4444, #F87171); -fx-background-radius: 14px;" text="Level 4" textAlignment="CENTER" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                  <Button alignment="CENTER" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" style="-fx-background-color: #EF4444; -fx-background-radius: 14px; -fx-cursor: hand;" text="Level 4" textAlignment="CENTER" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="1">
                      <font><Font size="16.0" /></font>
                   </Button>
-                  <Button alignment="CENTER" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" style="-fx-background-color: linear-gradient(to bottom right, #8B5CF6, #A78BFA); -fx-background-radius: 14px;" text="Level 5" textAlignment="CENTER" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                  <Button alignment="CENTER" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" style="-fx-background-color: #8B5CF6; -fx-background-radius: 14px; -fx-cursor: hand;" text="Level 5" textAlignment="CENTER" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="1">
                      <font><Font size="16.0" /></font>
                   </Button>
-                  <Button alignment="CENTER" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" style="-fx-background-color: linear-gradient(to bottom right, #06B6D4, #22D3EE); -fx-background-radius: 14px;" text="Level 6" textAlignment="CENTER" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                  <Button alignment="CENTER" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" style="-fx-background-color: #06B6D4; -fx-background-radius: 14px; -fx-cursor: hand;" text="Level 6" textAlignment="CENTER" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="1">
                      <font><Font size="16.0" /></font>
                   </Button>
-                  <Button alignment="CENTER" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" style="-fx-background-color: linear-gradient(to bottom right, #EC4899, #F472B6); -fx-background-radius: 14px;" text="Level 7" textAlignment="CENTER" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                  <Button alignment="CENTER" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" style="-fx-background-color: #EC4899; -fx-background-radius: 14px; -fx-cursor: hand;" text="Level 7" textAlignment="CENTER" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="2">
                      <font><Font size="16.0" /></font>
                   </Button>
-                  <Button alignment="CENTER" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" style="-fx-background-color: linear-gradient(to bottom right, #F97316, #FB923C); -fx-background-radius: 14px;" text="Level 8" textAlignment="CENTER" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                  <Button alignment="CENTER" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" style="-fx-background-color: #F97316; -fx-background-radius: 14px; -fx-cursor: hand;" text="Level 8" textAlignment="CENTER" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="2">
                      <font><Font size="16.0" /></font>
                   </Button>
-                  <Button alignment="CENTER" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" style="-fx-background-color: linear-gradient(to bottom right, #84CC16, #A3E635); -fx-background-radius: 14px;" text="Level 9" textAlignment="CENTER" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="2">
+                  <Button alignment="CENTER" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" style="-fx-background-color: #84CC16; -fx-background-radius: 14px; -fx-cursor: hand;" text="Level 9" textAlignment="CENTER" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="2">
                      <font><Font size="16.0" /></font>
                   </Button>
-                  <Button alignment="CENTER" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" style="-fx-background-color: linear-gradient(to bottom right, #4F46E5, #818CF8); -fx-background-radius: 14px;" text="Level 10" textAlignment="CENTER" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                  <Button alignment="CENTER" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" style="-fx-background-color: #4F46E5; -fx-background-radius: 14px; -fx-cursor: hand;" text="Level 10" textAlignment="CENTER" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="3">
                      <font><Font size="16.0" /></font>
                   </Button>
-                  <Button alignment="CENTER" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" style="-fx-background-color: linear-gradient(to bottom right, #14B8A6, #2DD4BF); -fx-background-radius: 14px;" text="Level 11" textAlignment="CENTER" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                  <Button alignment="CENTER" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" style="-fx-background-color: #14B8A6; -fx-background-radius: 14px; -fx-cursor: hand;" text="Level 11" textAlignment="CENTER" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="3">
                      <font><Font size="16.0" /></font>
                   </Button>
-                  <Button alignment="CENTER" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" style="-fx-background-color: linear-gradient(to bottom right, #E11D48, #FB7185); -fx-background-radius: 14px;" text="Level 12" textAlignment="CENTER" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="3">
+                  <Button alignment="CENTER" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" style="-fx-background-color: #E11D48; -fx-background-radius: 14px; -fx-cursor: hand;" text="Level 12" textAlignment="CENTER" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="3">
                      <font><Font size="16.0" /></font>
                   </Button>
                </children>

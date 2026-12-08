@@ -9,6 +9,7 @@ import com.mycompany.shotmasterfxml.ObstacleAnimator;
 import com.mycompany.shotmasterfxml.Physics;
 import com.mycompany.shotmasterfxml.Score;
 import java.io.IOException;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -68,6 +69,8 @@ public class GameScreenController {
     private Label shotsLabel;
     @FXML
     private Label summaryLabel;
+    @FXML
+    private Label levelLabel;
 
     @FXML
     private VBox winOverlay;
@@ -99,6 +102,8 @@ public class GameScreenController {
     private Button backButton;
     @FXML
     private Button resetButton;
+    @FXML
+    private Button exitGameButton;
 
     private ImageView ballSphere;
     private ImageView soccerNet;
@@ -127,6 +132,8 @@ public class GameScreenController {
     private BallAnimator animator;
     private StackPane centerStack;
     private Score score;
+    @FXML
+    private Label trainingBannerLabel;
 
     public void initialize() {
         this.score = new Score(this);
@@ -163,6 +170,7 @@ public class GameScreenController {
 
         angle = angleSlider.getValue();
         velocity = velocitySlider.getValue();
+        updateLevelLabel();
     }
 
     public void loadLevel(int level) {
@@ -175,6 +183,7 @@ public class GameScreenController {
         LevelConfig config = Game.getConfig(level);
         this.maxShots = (config != null) ? config.getMaxShots() : 3;
         updateShotsLabel();
+        updateLevelLabel();
         hideOverlays();
 
         if (victoryLabel != null) {
@@ -788,6 +797,12 @@ public class GameScreenController {
         }
     }
 
+    private void updateLevelLabel() {
+        if (levelLabel != null) {
+            levelLabel.setText("Level " + currentLevel);
+        }
+    }
+
     private void updateShotsLabel() {
         if (shotsLabel != null) {
             int remaining = Math.max(0, maxShots - shotsUsed);
@@ -845,6 +860,16 @@ public class GameScreenController {
     }
 
     @FXML
+    private void onExitGameButtonPressed(ActionEvent event) {
+        obstacleAnimator.stopAll();
+        if (animator != null) {
+            animator.stop();
+        }
+        Platform.exit();
+        System.exit(0);
+    }
+
+    @FXML
     private void onResetButtonPressed(ActionEvent event) throws IOException {
         distanceLabel.setText("0.00");
         timeLabel.setText("0.00");
@@ -853,6 +878,7 @@ public class GameScreenController {
         shotsUsed = 0;
         levelWon = false;
         updateShotsLabel();
+        updateLevelLabel();
         hideOverlays();
 
         if (summaryLabel != null) {
